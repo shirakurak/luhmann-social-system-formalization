@@ -75,8 +75,10 @@ For a repeatable verification run:
 ./scripts/run_tlc.sh
 ```
 
-The formal report is available in [`docs/formalization.md`](docs/formalization.md),
-and the verification log is stored in [`verification/tlc.log`](verification/tlc.log).
+The formal report is available in Japanese at [`docs/ja/formalization.md`](docs/ja/formalization.md)
+and in English at [`docs/en/formalization.md`](docs/en/formalization.md).
+The verification log is stored in [`verification/tlc.log`](verification/tlc.log).
+Documentation under `docs/ja/` and `docs/en/` follows the same directory structure.
 
 ## Verification result
 
@@ -155,7 +157,7 @@ java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ./scripts/run_tlc.sh
 ```
 
-形式化レポートは[`docs/formalization.md`](docs/formalization.md)、検証ログは[`verification/tlc.log`](verification/tlc.log)にあります。
+形式化レポートは日本語版の[`docs/ja/formalization.md`](docs/ja/formalization.md)と英語版の[`docs/en/formalization.md`](docs/en/formalization.md)、検証ログは[`verification/tlc.log`](verification/tlc.log)にあります。`docs/ja/`と`docs/en/`は同じディレクトリ構成にします。
 
 ## 検証結果
 

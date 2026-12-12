@@ -1,0 +1,91 @@
+# Concept Outline
+
+Use each section's overview and questions as a starting point, then add
+research notes and your own understanding.
+
+## 1. System/environment distinction
+
+Study the idea of understanding a system through its difference from its
+environment.
+
+### What I have learned
+
+A system is not a box with a pre-existing physical boundary. It is constituted
+by events of a certain kind that connect to one another. What belongs to that
+connection is on the system side; everything else is on the environment side.
+So the inside/outside distinction is not primarily about physical location,
+but about which events connect to the system's next events.
+
+For example, in a conversation, one utterance may be followed by another. This
+connection of communications is an example of a social system. A delayed train
+or rain is not itself part of the conversation, but if people talk about it
+and respond to each other, it is taken up in the conversation. An event in the
+environment does not become part of the conversation automatically; it
+connects to the conversation when it is treated through communication.
+
+In Luhmann's social systems theory, a social system is understood as composed
+of communications, not of people or their thoughts. This does not mean that
+people are irrelevant to society; it means that people and communication are
+distinguished theoretically.
+
+### Conversation as a kind of social system
+
+A conversation in which people who are present communicate with one another
+can be understood as an example of an **interaction system**, a kind of social
+system. A conversation is not composed of its participants as such. It is
+formed as one communication is followed by another, and the interaction
+system ends when the conversation ends.
+
+Conversation is not the only kind of social system. Organizations and society
+as a whole can also be understood as different forms of social systems.
+
+### Analogy with software
+
+Even if a request arrives at an API, the program's internal state does not
+change unless the program reads the request and connects it to internal
+processing. This analogy can help illustrate that an external event must be
+handled within a system to affect it. However, the boundary of a social system
+is not defined by a clear specification or physical line in the way an API is
+designed.
+
+### Relation to the current TLA+ model
+
+The model represents `history` as the system's sequence of communications and
+ensures that changing the environmental `disturbance` alone does not directly
+change that history. This is a simplification of the idea that an event in the
+environment does not automatically become an operation of the system.
+However, adding a `boundary` variable to the model does not fully represent
+the Luhmannian concept of a system boundary.
+
+- **Key point:** The inside and outside of a system are distinguished not by
+  physical location, but by which events connect to the system's next events.
+
+- What distinguishes the inside of a system from its outside?
+
+## 2. Social systems and communication
+
+Study the idea that social systems are composed of communications rather than
+people.
+
+- What does it mean to say that "social systems are composed of
+  communications"?
+
+## 3. Three selections of communication
+
+Study how information, utterance, and understanding together constitute a
+communication.
+
+- How is understanding different from agreement or accurate transmission?
+
+## 4. Autopoiesis and operational closure
+
+Study the idea that a system's operations connect to subsequent operations and
+thereby reproduce the system.
+
+- How do events outside the system relate to its operations?
+
+## 5. Meaning, observation, and structural coupling
+
+Study how systems process meaning, observe, and relate to other systems.
+
+- How can systems relate to one another while remaining operationally closed?

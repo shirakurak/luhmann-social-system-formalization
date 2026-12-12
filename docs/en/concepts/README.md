@@ -1,0 +1,13 @@
+# Concept Notes
+
+This directory is for organizing concepts related to Luhmann's social systems
+theory, TLA+, and other relevant topics in natural language and in relation to
+existing knowledge.
+
+Use it for explanations of concepts and terms, questions, and references—not
+for formal specifications or verification results. Formalization artifacts
+and their report remain in [`../formalization.md`](../formalization.md) and
+[`../../specs/`](../../specs/).
+
+Where useful, distinguish source accounts from your own interpretations and
+include references.
