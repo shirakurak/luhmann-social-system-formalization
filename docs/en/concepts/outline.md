@@ -1,14 +1,15 @@
-# Concept Outline
+# A Concept Guide to Luhmann's Social Systems Theory
 
-Use each section's overview and questions as a starting point, then add
-research notes and your own understanding.
+This guide organizes concepts for understanding Luhmann's social systems
+theory by topic. Each section explains the core idea and records questions
+and connections to the formal model.
 
 ## 1. System/environment distinction
 
 Study the idea of understanding a system through its difference from its
 environment.
 
-### What I have learned
+### Core idea
 
 A system is not a box with a pre-existing physical boundary. It is constituted
 by events of a certain kind that connect to one another. What belongs to that
