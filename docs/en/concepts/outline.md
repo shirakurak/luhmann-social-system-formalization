@@ -6,8 +6,8 @@ and connections to the formal model.
 
 ## 1. System/environment distinction
 
-Study the idea of understanding a system through its difference from its
-environment.
+This section explains how a system is understood through its difference from
+its environment.
 
 ### Core idea
 
@@ -28,6 +28,33 @@ In Luhmann's social systems theory, a social system is understood as composed
 of communications, not of people or their thoughts. This does not mean that
 people are irrelevant to society; it means that people and communication are
 distinguished theoretically.
+
+### Benefits and limitations of the distinction
+
+This distinction has both analytical benefits and limitations.
+
+**Benefits**
+
+- It makes it possible to analyze how communications connect without reducing
+  social phenomena to individual intentions alone.
+- It helps explain how organizational processes continue even when personnel
+  change.
+- It separates a speaker's intention from how an utterance is actually
+  received and connected to subsequent communication.
+
+**Limitations and cautions**
+
+- Individual experience, intention, and bodily conditions can recede from
+  view, so other perspectives, such as psychology, may also be needed.
+- Analyzing chains of communication alone is not enough to assess who is
+  responsible or how power operates.
+- The distinction may sound as if people are irrelevant to society, but it is
+  an analytical choice, not a claim that people do not matter.
+
+For example, when examining a workplace problem, a perspective focused on a
+person's intentions and experience complements one that traces how reports,
+investigations, and decisions connect within the organization. Luhmann's
+distinction brings the latter into focus; it does not replace the former.
 
 ### Conversation as a kind of social system
 
