@@ -99,18 +99,18 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 
 # ルーマン社会システム論のコア形式化
 
-このリポジトリには、ニクラス・ルーマンの社会システム論を最小限に解釈し、形式化・検証するための小規模なTLA+モデルを収録しています。
+このリポジトリには、ニクラス・ルーマンの社会システム論を最小限に解釈し、形式化・検証するための小規模な TLA+ モデルを収録しています。
 
 ## 形式手法の選択
 
-この形式化の中心的な主張は、状態遷移と時相的な性質として表現できるため、TLA+を採用しています。
+この形式化の中心的な主張は、状態遷移と時相的な性質として表現できるため、TLA+ を採用しています。
 
 - システムはコミュニケーションによって変化する。
 - コミュニケーションは自己再生産の閉じた連鎖を形成する。
 - 環境からの攪乱は、システムの操作そのものではない。
 - 再生産は最終的に継続可能となる。
 
-反例の探索や活性の検証には、定理証明支援系よりもTLA+が直接的に適しています。Lean/Coqは数学的なメタ理論や論理そのものを形式化する場合に適しており、Alloyは時相的な活性を扱わない有限関係モデルの探索に向いています。
+反例の探索や活性の検証には、定理証明支援系よりも TLA+ が直接的に適しています。Lean/Coq は数学的なメタ理論や論理そのものを形式化する場合に適しており、Alloy は時相的な活性を扱わない有限関係モデルの探索に向いています。
 
 ## コアモデル
 
@@ -120,7 +120,7 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 - `boundary`: システムに受け入れられたコミュニケーションの識別子
 - `disturbance`: 独立して変化しうる外生的な入力
 
-環境が変更できるのは`disturbance`だけです。`history`に要素を追加し、`boundary`を変更できるのは`SystemAction`だけです。
+環境が変更できるのは `disturbance` だけです。`history` に要素を追加し、`boundary` を変更できるのは `SystemAction` だけです。
 
 コミュニケーションのレコードは次のフィールドを持ちます。
 
@@ -128,7 +128,7 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 - `predecessor`
 - `understood`
 
-ここでの「理解」は、合意ではなく、処理が成功したことを意味します。`understood`が真の場合に限り、コミュニケーションは履歴に追加されます。
+ここでの「理解」は、合意ではなく、処理が成功したことを意味します。`understood` が真の場合に限り、コミュニケーションは履歴に追加されます。
 
 ## 検証する性質
 
@@ -145,14 +145,14 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 
 ## 実行方法
 
-このモデルは、たとえば次のようにTLCで実行できます。
+このモデルは、たとえば次のように TLC で実行できます。
 
 ```bash
 cd specs
 java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ```
 
-有限モデルの値は[`luhmann_core.cfg`](specs/luhmann_core.cfg)で設定します。
+有限モデルの値は [`luhmann_core.cfg`](specs/luhmann_core.cfg) で設定します。
 
 再現可能な検証を実行するには、次のコマンドを使います。
 
@@ -160,11 +160,11 @@ java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ./scripts/run_tlc.sh
 ```
 
-形式化レポートは日本語版の[`docs/ja/formalization.md`](docs/ja/formalization.md)と英語版の[`docs/en/formalization.md`](docs/en/formalization.md)にあります。形式化の目的と範囲は日本語版の[`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md)と英語版の[`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md)に、検証ログは[`verification/tlc.log`](verification/tlc.log)にあります。`docs/ja/`と`docs/en/`は同じディレクトリ構成にします。
+形式化レポートは、日本語版の [`docs/ja/formalization.md`](docs/ja/formalization.md) と英語版の [`docs/en/formalization.md`](docs/en/formalization.md) にあります。形式化の目的と範囲は、日本語版の [`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md) と英語版の [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md) に、検証ログは [`verification/tlc.log`](verification/tlc.log) にあります。`docs/ja/` と `docs/en/` は同じディレクトリ構成にします。
 
 ## 検証結果
 
-`tla2tools.jar`を使ったTLCの実行結果は次のとおりです。
+`tla2tools.jar` を使った TLC の実行結果は次のとおりです。
 
 - 生成状態数: 190
 - 相異なる状態数: 48
