@@ -4,6 +4,37 @@ This guide organizes concepts for understanding Luhmann's social systems
 theory by topic. Each section explains the core idea and records questions
 and connections to the formal model.
 
+## Questions and purpose of social systems theory
+
+"Social systems theory" is not one unified academic discipline so much as a
+family of theoretical approaches that explain society from a systems
+perspective. This guide focuses on one such approach: Luhmann's social systems
+theory.
+
+Its central question is: **How does society come into being and continue?**
+It seeks to explain how laws, organizational decisions, and responses to news
+connect in a society of people with different thoughts and purposes, and how
+institutions and organizations persist even as individuals change. Luhmann
+focuses in particular on how communication connects to subsequent
+communication.
+
+The theory offers a way to examine questions such as:
+
+- How are social order and institutions maintained?
+- How do the economy, law, politics, and science differentiate and operate
+  within society?
+- How can we understand social complexity and cases where institutions or
+  policies do not work as intended?
+
+Its primary purpose is not to provide a blueprint for an ideal society, but
+to describe and explain what happens in society and how it continues. This
+account can help us consider both what institutional or policy interventions
+can achieve and where their limits lie.
+
+**Key point:** Social systems theory understands society not only as a
+collection of people, but as processes through which connections among
+communications and institutions sustain and change society.
+
 ## 1. System/environment distinction
 
 This section explains how a system is understood through its difference from
