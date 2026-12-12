@@ -1,0 +1,36 @@
+TLC2 Version 2026.12.11.044615 (rev: 308bdb6)
+Running breadth-first search Model-Checking with fp 76 and seed -8707704032126186935 with 4 workers on 4 cores with 1820MB heap and 64MB offheap memory [pid: 21043] (Mac OS X 13.7.8 x86_64, Oracle Corporation 21.0.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/shirakura/dev/luhmann-social-system-formalization/specs/luhmann_core.tla
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/Sequences.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/Naturals.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/FiniteSets.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/TLC.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/_TLCTrace.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/TLCExt.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/rj/dnn5_4rd5j9097hcdnq5vwww0000gn/T/tlc-7341395556954967833/Integers.tla (jar:file:/Users/shirakura/dev/luhmann-social-system-formalization/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module luhmann_core
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module luhmann_core
+Starting... (2026-12-12 13:35:01)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-12 13:35:01.
+Progress(5) at 2026-12-12 13:35:01: 190 states generated, 48 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 48 total distinct states at (2026-12-12 13:35:01)
+Finished checking temporal properties in 00s at 2026-12-12 13:35:01
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.7E-16
+190 states generated, 48 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).
+Finished in 00s at (2026-12-12 13:35:01)
