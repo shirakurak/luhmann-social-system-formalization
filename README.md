@@ -77,6 +77,9 @@ For a repeatable verification run:
 
 The formal report is available in Japanese at [`docs/ja/formalization.md`](docs/ja/formalization.md)
 and in English at [`docs/en/formalization.md`](docs/en/formalization.md).
+The purpose and scope of the formalization are described in Japanese at
+[`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md) and in
+English at [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md).
 The verification log is stored in [`verification/tlc.log`](verification/tlc.log).
 Documentation under `docs/ja/` and `docs/en/` follows the same directory structure.
 
@@ -157,7 +160,7 @@ java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ./scripts/run_tlc.sh
 ```
 
-形式化レポートは日本語版の[`docs/ja/formalization.md`](docs/ja/formalization.md)と英語版の[`docs/en/formalization.md`](docs/en/formalization.md)、検証ログは[`verification/tlc.log`](verification/tlc.log)にあります。`docs/ja/`と`docs/en/`は同じディレクトリ構成にします。
+形式化レポートは日本語版の[`docs/ja/formalization.md`](docs/ja/formalization.md)と英語版の[`docs/en/formalization.md`](docs/en/formalization.md)にあります。形式化の目的と範囲は日本語版の[`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md)と英語版の[`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md)に、検証ログは[`verification/tlc.log`](verification/tlc.log)にあります。`docs/ja/`と`docs/en/`は同じディレクトリ構成にします。
 
 ## 検証結果
 
