@@ -37,8 +37,21 @@ system. A conversation is not composed of its participants as such. It is
 formed as one communication is followed by another, and the interaction
 system ends when the conversation ends.
 
-Conversation is not the only kind of social system. Organizations and society
-as a whole can also be understood as different forms of social systems.
+Conversation is not the only kind of social system. Luhmann discusses several
+basic forms of social systems, including:
+
+- **Interaction systems:** communication among people who are present, such
+  as conversations and meetings.
+- **Organization systems:** systems constituted through membership criteria
+  and decisions, such as companies, universities, and clubs.
+- **Society as a social system:** the most comprehensive social system,
+  encompassing all possible communication. In modernity, this is understood
+  as world society.
+
+**Functional systems** such as the economy, law, politics, and science are also
+important. This classification is based on the functional differentiation of
+modern society and uses a different perspective from the distinction between
+interaction, organization, and society as a whole.
 
 ### Analogy with software
 
