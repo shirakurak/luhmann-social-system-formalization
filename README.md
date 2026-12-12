@@ -83,6 +83,21 @@ English at [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md
 The verification log is stored in [`verification/tlc.log`](verification/tlc.log).
 Documentation under `docs/ja/` and `docs/en/` follows the same directory structure.
 
+## TLA+ 学習ノート
+
+TLA+ と時相的性質を段階的に学ぶための最小例を追加しました。
+
+- 学習ノート（日本語）: [`docs/ja/concepts/tla-plus.md`](docs/ja/concepts/tla-plus.md)
+- Learning notes (English): [`docs/en/concepts/tla-plus.md`](docs/en/concepts/tla-plus.md)
+- 実行可能なカウンター例: [`specs/learning/counter.tla`](specs/learning/counter.tla)
+
+カウンター例は次のコマンドで実行できます。
+
+```bash
+cd specs/learning
+java -cp ../../tools/tla2tools.jar tlc2.TLC -config counter.cfg counter
+```
+
 ## Verification result
 
 A TLC run using `tla2tools.jar` found:

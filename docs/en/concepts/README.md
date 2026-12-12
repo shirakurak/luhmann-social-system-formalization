@@ -7,7 +7,12 @@ existing knowledge.
 Use it for explanations of concepts and terms, questions, and references—not
 for formal specifications or verification results. Formalization artifacts
 and their report remain in [`../formalization.md`](../formalization.md) and
-[`../../specs/`](../../specs/).
+[`../../../specs/`](../../../specs/).
 
 Where useful, distinguish source accounts from your own interpretations and
 include references.
+
+## Learning notes
+
+- [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,
+  temporal properties, fairness, and TLC
