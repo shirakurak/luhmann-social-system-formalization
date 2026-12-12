@@ -1,8 +1,8 @@
 # A Concept Guide to Luhmann's Social Systems Theory
 
 This guide organizes concepts for understanding Luhmann's social systems
-theory by topic. Each section explains the core idea and records questions
-and connections to the formal model.
+theory by topic. Each section explains the core idea and addresses related
+questions.
 
 ## Questions and purpose of social systems theory
 
@@ -120,24 +120,6 @@ the **science system**. A university meeting can also be viewed as an
 **interaction system**, focusing on communication among people who are
 present. These are different perspectives on the same place or activity.
 
-### Analogy with software
-
-Even if a request arrives at an API, the program's internal state does not
-change unless the program reads the request and connects it to internal
-processing. This analogy can help illustrate that an external event must be
-handled within a system to affect it. However, the boundary of a social system
-is not defined by a clear specification or physical line in the way an API is
-designed.
-
-### Relation to the current TLA+ model
-
-The model represents `history` as the system's sequence of communications and
-ensures that changing the environmental `disturbance` alone does not directly
-change that history. This is a simplification of the idea that an event in the
-environment does not automatically become an operation of the system.
-However, adding a `boundary` variable to the model does not fully represent
-the Luhmannian concept of a system boundary.
-
 - **Key point:** The inside and outside of a system are distinguished not by
   physical location, but by which events connect to the system's next events.
 
@@ -145,28 +127,28 @@ the Luhmannian concept of a system boundary.
 
 ## 2. Social systems and communication
 
-Study the idea that social systems are composed of communications rather than
-people.
+Explain the idea that social systems are composed of communications rather
+than people.
 
 - What does it mean to say that "social systems are composed of
   communications"?
 
 ## 3. Three selections of communication
 
-Study how information, utterance, and understanding together constitute a
-communication.
+Explain how the selections of information, utterance, and understanding
+together constitute a communication.
 
 - How is understanding different from agreement or accurate transmission?
 
 ## 4. Autopoiesis and operational closure
 
-Study the idea that a system's operations connect to subsequent operations and
-thereby reproduce the system.
+Explain how a system's operations connect to subsequent operations and thereby
+reproduce the system.
 
 - How do events outside the system relate to its operations?
 
 ## 5. Meaning, observation, and structural coupling
 
-Study how systems process meaning, observe, and relate to other systems.
+Explain how systems process meaning, observe, and relate to other systems.
 
 - How can systems relate to one another while remaining operationally closed?
