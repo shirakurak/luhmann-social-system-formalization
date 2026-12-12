@@ -127,8 +127,32 @@ present. These are different perspectives on the same place or activity.
 
 ## 2. Social systems and communication
 
-Explain the idea that social systems are composed of communications rather
-than people.
+Explain the idea of understanding a social system not as a collection of
+people, but as a process in which communication connects to further
+communication.
+
+### Core idea
+
+For example, one person says, "It sounds like tomorrow's meeting has been
+postponed." Another replies, "Does that change the deadline for the materials
+too?" and the exchange continues. The focus is not on the number of
+participants or their private thoughts, but on one communication being taken
+up and connected to the next.
+
+This does not mean that people are irrelevant to society. People are
+important participants in communication, but the theory analytically
+distinguishes their thoughts and bodies from communication as the operation
+of a social system.
+
+Communication is also more than simply passing information from one person
+to another. It is understood as an event that brings together information,
+utterance, and understanding. Understanding does not necessarily mean
+agreement or accurate comprehension. A response correcting a
+misunderstanding, for instance, can still connect to the preceding
+communication. Section 3 discusses these three selections in more detail.
+
+**Key point:** A social system is constituted not by people themselves, but
+by chains in which communication connects to communication.
 
 - What does it mean to say that "social systems are composed of
   communications"?
