@@ -98,18 +98,27 @@ system ends when the conversation ends.
 Conversation is not the only kind of social system. Luhmann discusses several
 basic forms of social systems, including:
 
-- **Interaction systems:** communication among people who are present, such
-  as conversations and meetings.
-- **Organization systems:** systems constituted through membership criteria
-  and decisions, such as companies, universities, and clubs.
-- **Society as a social system:** the most comprehensive social system,
-  encompassing all possible communication. In modernity, this is understood
-  as world society.
+| Form | How it is constituted | Examples |
+| --- | --- | --- |
+| **Interaction system** | Communication among people who are present. | Conversations, meetings |
+| **Organization system** | Constituted through membership criteria and decisions. | Companies, universities, clubs |
+| **Society as a social system** | Encompasses all possible communication. In modernity, this is understood as world society. | Society as a whole |
 
 **Functional systems** such as the economy, law, politics, and science are also
-important. This classification is based on the functional differentiation of
-modern society and uses a different perspective from the distinction between
-interaction, organization, and society as a whole.
+important. The table classifies social systems by the form they take.
+Functional systems, by contrast, are systems differentiated by function
+within society. For example, the economy deals with payments and exchange,
+law with the distinction between legal and illegal, politics with
+collectively binding decisions, and science with the production of knowledge
+and the assessment of truth claims.
+
+Functional systems are therefore not a "fourth" item to add to the table;
+they classify society from a different perspective. For example, a
+university is an **organization system** constituted through membership
+criteria and decisions, while research carried out within it is related to
+the **science system**. A university meeting can also be viewed as an
+**interaction system**, focusing on communication among people who are
+present. These are different perspectives on the same place or activity.
 
 ### Analogy with software
 
