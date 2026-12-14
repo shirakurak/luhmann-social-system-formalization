@@ -94,15 +94,15 @@ English at [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md
 The verification log is stored in [`verification/tlc.log`](verification/tlc.log).
 Documentation under `docs/ja/` and `docs/en/` follows the same directory structure.
 
-## TLA+ 学習ノート
+## TLA+ explanation
 
-TLA+ と時相的性質を段階的に学ぶための最小例を追加しました。
+A minimal example explains TLA+ and temporal properties step by step.
 
-- 学習ノート（日本語）: [`docs/ja/concepts/tla-plus.md`](docs/ja/concepts/tla-plus.md)
-- Learning notes (English): [`docs/en/concepts/tla-plus.md`](docs/en/concepts/tla-plus.md)
-- 実行可能なカウンター例: [`specs/learning/counter.tla`](specs/learning/counter.tla)
+- Explanation (English): [`docs/en/concepts/tla-plus.md`](docs/en/concepts/tla-plus.md)
+- Explanation (Japanese): [`docs/ja/concepts/tla-plus.md`](docs/ja/concepts/tla-plus.md)
+- Executable counter example: [`specs/learning/counter.tla`](specs/learning/counter.tla)
 
-カウンター例は次のコマンドで実行できます。
+Run the counter example with:
 
 ```bash
 cd specs/learning
@@ -198,6 +198,21 @@ java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ```
 
 形式化レポートは、日本語版の [`docs/ja/formalization.md`](docs/ja/formalization.md) と英語版の [`docs/en/formalization.md`](docs/en/formalization.md) にあります。形式化の目的と範囲は、日本語版の [`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md) と英語版の [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md) に、検証ログは [`verification/tlc.log`](verification/tlc.log) にあります。`docs/ja/` と `docs/en/` は同じディレクトリ構成にします。
+
+## TLA+ の説明
+
+TLA+ と時相的性質を、最小の例で段階的に説明しています。
+
+- 説明（英語）: [`docs/en/concepts/tla-plus.md`](docs/en/concepts/tla-plus.md)
+- 説明（日本語）: [`docs/ja/concepts/tla-plus.md`](docs/ja/concepts/tla-plus.md)
+- 実行可能なカウンター例: [`specs/learning/counter.tla`](specs/learning/counter.tla)
+
+カウンター例は次のコマンドで実行できます。
+
+```bash
+cd specs/learning
+java -cp ../../tools/tla2tools.jar tlc2.TLC -config counter.cfg counter
+```
 
 ## 検証結果
 

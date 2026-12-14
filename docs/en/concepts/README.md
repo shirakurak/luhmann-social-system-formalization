@@ -12,7 +12,7 @@ and their report remain in [`../formalization.md`](../formalization.md) and
 Where useful, distinguish source accounts from your own interpretations and
 include references.
 
-## Learning notes
+## Explanations
 
 - [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,
   temporal properties, fairness, and TLC

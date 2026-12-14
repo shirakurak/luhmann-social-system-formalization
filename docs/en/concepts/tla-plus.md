@@ -1,6 +1,6 @@
-# TLA+ and Temporal Properties Learning Notes
+# Explanation of TLA+ and Temporal Properties
 
-This note introduces the basics of TLA+ and TLC using a small example before
+This document introduces the basics of TLA+ and TLC using a small example before
 examining the Luhmann formalization.
 
 ## What TLA+ is
