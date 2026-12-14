@@ -3,6 +3,20 @@
 This note introduces the basics of TLA+ and TLC using a small example before
 examining the Luhmann formalization.
 
+## What TLA+ is
+
+TLA stands for **Temporal Logic of Actions**, devised by Leslie Lamport.
+
+- **Temporal Logic**: expresses properties over time, such as "always holds" or
+  "eventually happens".
+- **of Actions**: describes a single step of state change (an action) as a
+  relation between the current value `x` and the next value `x'`.
+- **"+"**: marks the specification language that adds set theory, modules, and
+  definitions on top of the TLA logic.
+
+Specifications written in TLA+ can be checked with the **TLC** model checker,
+which exhaustively explores the reachable states.
+
 ## What state transitions represent
 
 The basic TLA+ model describes a system with three elements:
@@ -33,6 +47,25 @@ written explicitly:
 ```tla
 UNCHANGED n
 ```
+
+### Safety, liveness, and fairness
+
+Three terms appear when verifying a specification. They are illustrated here
+with the counter example below, where `n` increases from 0 to 3.
+
+- **Safety**: "something bad never happens".
+  Example: `n` is always at most 3 (it never becomes 4).
+- **Liveness**: "something good eventually happens".
+  Example: `n` eventually becomes 3.
+- **Fairness**: an assumption that "an enabled transition is not ignored
+  forever". Example: if `n` can keep being increased, it is eventually
+  increased.
+
+The three elements above determine which transitions are allowed, so safety
+can be verified with them alone. However, the allowed transitions include
+"doing nothing", so the three elements alone also allow an execution that does
+nothing forever, and liveness does not hold. To verify liveness, add fairness to
+the three elements (see [Liveness and fairness](#liveness-and-fairness)).
 
 ## A minimal executable example
 
@@ -127,7 +160,7 @@ should not be ignored indefinitely.
 The counter example specifies weak fairness:
 
 ```tla
-WF_n(Increment)
+WF_vars(Increment)
 ```
 
 Weak fairness means that if an action remains enabled continuously, it is
