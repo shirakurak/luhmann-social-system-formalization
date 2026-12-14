@@ -17,6 +17,44 @@ TLA stands for **Temporal Logic of Actions**, devised by Leslie Lamport.
 Specifications written in TLA+ can be checked with the **TLC** model checker,
 which exhaustively explores the reachable states.
 
+## What TLC is
+
+TLC is a program that reads a TLA+ specification and mechanically checks
+whether its properties hold. It is included in the repository as
+[`tools/tla2tools.jar`](../../../tools/tla2tools.jar).
+
+TLC checks a specification as follows:
+
+1. Starting from the states that satisfy `Init`, it enumerates every state
+   reachable through `Next`.
+2. It checks invariants (for example, `InBounds`) in every enumerated state, and
+   temporal properties (for example, `EventuallyThree`) over whole executions,
+   which are sequences of states.
+3. If a property fails, it prints the sequence of transitions leading to the
+   violation as a **counterexample**.
+
+Whereas tests try only some execution paths, TLC examines every path within a
+finite bound. It is called *model* checking because constants and similar
+parameters are fixed in a `.cfg` file, cutting the specification down to a
+finite instance (a model) that is then checked.
+
+### Requirements
+
+TLC is written in Java, so running it requires **Java (a JDK)**. On macOS, for
+example, it can be installed with Homebrew:
+
+```bash
+brew install openjdk
+echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # ~/.zshrc for zsh
+source ~/.bash_profile
+java -version
+```
+
+Without Java, the command prints `Unable to locate a Java Runtime.` Also,
+`../../tools/tla2tools.jar` in the command is a relative path, so running it
+outside the stated directory (for example, `specs/learning`) fails with
+`ClassNotFoundException: tlc2.TLC`.
+
 ## What state transitions represent
 
 The basic TLA+ model describes a system with three elements:
@@ -96,6 +134,44 @@ java -cp ../../tools/tla2tools.jar tlc2.TLC -config counter.cfg counter
 ```
 
 The repository can later wrap this command in a repeatable script.
+
+### Reading the output
+
+The run ends with lines like these (excerpt):
+
+```text
+Finished computing initial states: 1 distinct state generated ...
+Checking temporal properties for the complete state space with 4 total distinct states ...
+Model checking completed. No error has been found.
+8 states generated, 4 distinct states found, 0 states left on queue.
+```
+
+| Output | Meaning |
+| --- | --- |
+| `1 distinct state` (initial states) | Only `n = 0` satisfies `Init` |
+| `4 distinct states found` | The reachable states are `n = 0, 1, 2, 3` |
+| `8 states generated` | Total states produced by transitions, counting revisits |
+| `No error has been found.` | No counterexample to `InBounds` or `EventuallyThree` |
+
+A TLC *state* is an assignment of values to all state variables at one point.
+This example has only the variable `n`, so a state is determined by the value of
+`n`.
+
+`generated` exceeds `distinct` because each state produces successors through
+both `Increment` and `UNCHANGED n`:
+
+| State | `Increment` | `UNCHANGED n` | Produced |
+| --- | --- | --- | --- |
+| (initial) | — | — | 1 |
+| `n = 0` | → 1 | → 0 | 2 |
+| `n = 1` | → 2 | → 1 | 2 |
+| `n = 2` | → 3 | → 2 | 2 |
+| `n = 3` | none (`n < 3` is false) | → 3 | 1 |
+| Total | | | 8 |
+
+TLC does not expand a state it has already seen. Therefore, even a
+specification whose executions run forever is checked in finite time when it has
+finitely many distinct states.
 
 ## Invariants
 

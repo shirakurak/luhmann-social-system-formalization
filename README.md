@@ -60,6 +60,17 @@ interpretation of "understanding."
 
 ## Run
 
+TLC requires **Java (a JDK)**. The TLA+ tools themselves are included as
+[`tools/tla2tools.jar`](tools/tla2tools.jar). On macOS, for example:
+
+```bash
+brew install openjdk
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+java -version
+```
+
+See [What TLC is](docs/en/concepts/tla-plus.md#what-tlc-is) for details.
+
 The model is intended for TLC, for example:
 
 ```bash
@@ -159,6 +170,17 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 これは公理的な抽象モデルであり、ルーマン理論を完全に再構成するものではありません。意味、媒体、二重偶然性、構造的カップリング、権力、組織、機能的部分システムは形式化していません。また、システム／環境のルーマン的な差異や、「理解」の社会学的解釈も表現していません。
 
 ## 実行方法
+
+TLC の実行には **Java（JDK）** が必要です。TLA+ のツール自体は
+[`tools/tla2tools.jar`](tools/tla2tools.jar) として同梱しています。macOS では、たとえば次のように用意します。
+
+```bash
+brew install openjdk
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+java -version
+```
+
+詳しくは [TLC とは](docs/ja/concepts/tla-plus.md#tlc-とは) を参照してください。
 
 このモデルは、たとえば次のように TLC で実行できます。
 

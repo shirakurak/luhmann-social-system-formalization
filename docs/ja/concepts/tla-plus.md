@@ -12,6 +12,38 @@ TLA は **Temporal Logic of Actions**（アクションの時相論理）の略�
 
 TLA+ で書いた仕様は、モデル検査器 **TLC** で到達可能な状態を網羅的に調べて検証できる。
 
+## TLC とは
+
+TLC は、TLA+ の仕様を読み込み、性質が成り立つかを機械的に調べるプログラムである。
+リポジトリの [`tools/tla2tools.jar`](../../../tools/tla2tools.jar) に含まれている。
+
+TLC は次の手順で検査する。
+
+1. `Init` を満たす状態から始め、`Next` で到達できる状態をすべて列挙する。
+2. 列挙した各状態で不変条件（例: `InBounds`）を確かめ、状態の列としての実行全体で
+   時相的性質（例: `EventuallyThree`）を確かめる。
+3. 成り立たない性質があれば、その状態に至る遷移の列を**反例**として出力する。
+
+テストが一部の実行経路だけを試すのに対し、TLC は有限の範囲内ですべての経路を調べる。
+「モデル」検査と呼ぶのは、定数などを `.cfg` ファイルで固定し、仕様を有限の大きさに
+切り取ったもの（モデル）を検査するためである。
+
+### 実行に必要なもの
+
+TLC は Java で書かれているため、実行には **Java（JDK）** が必要である。
+macOS では、たとえば Homebrew で次のように用意する。
+
+```bash
+brew install openjdk
+echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # zsh なら ~/.zshrc
+source ~/.bash_profile
+java -version
+```
+
+Java がない状態で実行すると `Unable to locate a Java Runtime.` と表示される。
+また、コマンド中の `../../tools/tla2tools.jar` は相対パスなので、指定されたディレクトリ
+（例: `specs/learning`）で実行しないと `ClassNotFoundException: tlc2.TLC` になる。
+
 ## 状態遷移として何を表すか
 
 TLA+ の基本は、システムの振る舞いを次の3要素で表すことである。
@@ -87,6 +119,42 @@ java -cp ../../tools/tla2tools.jar tlc2.TLC -config counter.cfg counter
 
 または、リポジトリでの同等の実行方法をスクリプトに追加するまで、
 上のコマンドを使用する。
+
+### 出力の読み方
+
+実行すると、最後に次のような行が出力される（抜粋）。
+
+```text
+Finished computing initial states: 1 distinct state generated ...
+Checking temporal properties for the complete state space with 4 total distinct states ...
+Model checking completed. No error has been found.
+8 states generated, 4 distinct states found, 0 states left on queue.
+```
+
+| 出力 | 意味 |
+| --- | --- |
+| `1 distinct state`（初期状態） | `Init` を満たす状態は `n = 0` の1つだけ |
+| `4 distinct states found` | 到達可能な状態は `n = 0, 1, 2, 3` の4つ |
+| `8 states generated` | 遷移で作られた状態の延べ数（同じ状態への再到達も数える） |
+| `No error has been found.` | `InBounds` と `EventuallyThree` に反例が見つからなかった |
+
+TLC の「状態」は、ある時点のすべての状態変数の値の組である。この例の状態変数は `n`
+だけなので、状態は `n` の値で決まる。
+
+`generated` が `distinct` より多いのは、各状態から `Increment` と `UNCHANGED n` の
+両方で次の状態が作られるためである。
+
+| 状態 | `Increment` | `UNCHANGED n` | 作られた数 |
+| --- | --- | --- | --- |
+| （初期状態） | — | — | 1 |
+| `n = 0` | → 1 | → 0 | 2 |
+| `n = 1` | → 2 | → 1 | 2 |
+| `n = 2` | → 3 | → 2 | 2 |
+| `n = 3` | なし（`n < 3` が偽） | → 3 | 1 |
+| 合計 | | | 8 |
+
+TLC は一度見た状態を再び展開しない。そのため、実行が無限に続く仕様でも、状態の
+種類が有限なら検査は終わる。
 
 ## 不変条件
 
