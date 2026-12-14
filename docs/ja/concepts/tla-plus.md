@@ -28,21 +28,8 @@ TLC は次の手順で検査する。
 「モデル」検査と呼ぶのは、定数などを `.cfg` ファイルで固定し、仕様を有限の大きさに
 切り取ったもの（モデル）を検査するためである。
 
-### 実行に必要なもの
-
-TLC は Java で書かれているため、実行には **Java（JDK）** が必要である。
-macOS では、たとえば Homebrew で次のように用意する。
-
-```bash
-brew install openjdk
-echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # zsh なら ~/.zshrc
-source ~/.bash_profile
-java -version
-```
-
-Java がない状態で実行すると `Unable to locate a Java Runtime.` と表示される。
-また、コマンド中の `../../tools/tla2tools.jar` は相対パスなので、指定されたディレクトリ
-（例: `specs/learning`）で実行しないと `ClassNotFoundException: tlc2.TLC` になる。
+TLC の実行には Java が必要である。準備の手順は、リポジトリ直下の
+[README の「実行方法」](../../../README.md#実行方法)を参照。
 
 ## 状態遷移として何を表すか
 

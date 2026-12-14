@@ -60,16 +60,22 @@ interpretation of "understanding."
 
 ## Run
 
-TLC requires **Java (a JDK)**. The TLA+ tools themselves are included as
-[`tools/tla2tools.jar`](tools/tla2tools.jar). On macOS, for example:
+TLC is written in Java, so running it requires **Java (a JDK)**. The TLA+
+tools themselves are included as [`tools/tla2tools.jar`](tools/tla2tools.jar).
+On macOS, for example, install Java with Homebrew:
 
 ```bash
 brew install openjdk
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # ~/.zshrc for zsh
+source ~/.bash_profile
 java -version
 ```
 
-See [What TLC is](docs/en/concepts/tla-plus.md#what-tlc-is) for details.
+Without Java, TLC prints `Unable to locate a Java Runtime.` The commands below
+use a relative path to `tools/tla2tools.jar`, so run them from the stated
+directory; otherwise they fail with `ClassNotFoundException: tlc2.TLC`.
+
+For what TLC does, see [What TLC is](docs/en/concepts/tla-plus.md#what-tlc-is).
 
 The model is intended for TLC, for example:
 
@@ -171,16 +177,22 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 
 ## 実行方法
 
-TLC の実行には **Java（JDK）** が必要です。TLA+ のツール自体は
-[`tools/tla2tools.jar`](tools/tla2tools.jar) として同梱しています。macOS では、たとえば次のように用意します。
+TLC は Java で書かれているため、実行には **Java（JDK）** が必要です。TLA+ の
+ツール自体は [`tools/tla2tools.jar`](tools/tla2tools.jar) として同梱しています。
+macOS では、たとえば Homebrew で次のように Java を用意します。
 
 ```bash
 brew install openjdk
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # zsh なら ~/.zshrc
+source ~/.bash_profile
 java -version
 ```
 
-詳しくは [TLC とは](docs/ja/concepts/tla-plus.md#tlc-とは) を参照してください。
+Java がない状態で実行すると `Unable to locate a Java Runtime.` と表示されます。
+以下のコマンドは `tools/tla2tools.jar` を相対パスで指定しているため、記載されたディレクトリで
+実行してください。別の場所で実行すると `ClassNotFoundException: tlc2.TLC` になります。
+
+TLC が何をするかは [TLC とは](docs/ja/concepts/tla-plus.md#tlc-とは) を参照してください。
 
 このモデルは、たとえば次のように TLC で実行できます。
 

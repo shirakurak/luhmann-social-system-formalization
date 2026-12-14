@@ -38,22 +38,8 @@ finite bound. It is called *model* checking because constants and similar
 parameters are fixed in a `.cfg` file, cutting the specification down to a
 finite instance (a model) that is then checked.
 
-### Requirements
-
-TLC is written in Java, so running it requires **Java (a JDK)**. On macOS, for
-example, it can be installed with Homebrew:
-
-```bash
-brew install openjdk
-echo 'export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"' >> ~/.bash_profile  # ~/.zshrc for zsh
-source ~/.bash_profile
-java -version
-```
-
-Without Java, the command prints `Unable to locate a Java Runtime.` Also,
-`../../tools/tla2tools.jar` in the command is a relative path, so running it
-outside the stated directory (for example, `specs/learning`) fails with
-`ClassNotFoundException: tlc2.TLC`.
+Running TLC requires Java. See [Run in the root README](../../../README.md#run)
+for setup steps.
 
 ## What state transitions represent
 
