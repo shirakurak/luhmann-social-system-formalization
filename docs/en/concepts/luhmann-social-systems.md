@@ -162,6 +162,72 @@ by chains in which communication connects to communication.
 Explain how the selections of information, utterance, and understanding
 together constitute a communication.
 
+### Core idea
+
+In everyday terms, communication is often thought of as a sender "passing"
+information to a receiver. Luhmann does not take this view. He understands
+communication as a single event that comes into being only when the following
+three selections come together.
+
+| Selection | What is selected | Example |
+| --- | --- | --- |
+| **Information** | What is communicated: one content selected from many possible contents. | The content "the meeting has been postponed" |
+| **Utterance** | How and why it is communicated: the selection of the act of communicating itself. | Who said it, when, whether orally or by email, and in what manner |
+| **Understanding** | The receiver's distinguishing between information and utterance. | Taking the content "the meeting is postponed" separately from the utterance "they made a point of telling me" |
+
+Each is called a "selection" because a different content, a different way of
+communicating, or a different way of understanding was also possible.
+
+### Distinguishing information from utterance
+
+The core of understanding is distinguishing **what was said (information)**
+from **why and how it was said (utterance)**.
+
+For example, suppose that during a visit the host says, "Oh, it's already this
+late." One can take this only as information about the time, or one can focus
+on the utterance and take it as "I would like to wrap up soon." Which side one
+focuses on changes the communication that follows.
+
+Where this distinction cannot be made, there is no communication. Seeing rain
+outside the window, for example, provides information, but there is no
+utterance by anyone, so it is mere perception, not communication.
+
+### Understanding is not agreement
+
+Understanding here does not mean agreement, or receiving the message exactly
+as the sender intended.
+
+- **Misunderstanding is also a form of understanding.** Even when something is
+  taken the wrong way, if information and utterance are distinguished, it
+  completes a communication. A misunderstanding can be corrected in the next
+  communication: "That's not what I meant."
+- **Acceptance or rejection is a further question.** One can understand
+  "the meeting is postponed" and then object, "No, we should hold it as
+  planned." Acceptance or rejection is shown in the next communication that
+  follows understanding.
+- **Understanding is confirmed afterward.** How a communication was understood
+  becomes visible only through the communications that follow it.
+
+For this reason, the connections among communications can be analyzed without
+directly examining the sender's intentions or what is in the receiver's mind.
+This is also a concrete meaning of "distinguishing people from
+communication," discussed in Section 2.
+
+### Relation to the formalization
+
+In the current TLA+ model, each communication's `understood` is represented as
+a Boolean, and only understood communications are added to `history`. This
+simplifies the idea that understanding completes a communication. The model
+does not, however, include the distinction between information and utterance,
+or the difference between understanding and acceptance/rejection. For what
+this simplification means, see
+[`../formalization-purpose.md`](../formalization-purpose.md).
+
+**Key point:** Communication is a single event constituted by three
+selections: information, utterance, and understanding. Understanding means
+distinguishing information from utterance; it does not mean agreement or
+accurate transmission.
+
 - How is understanding different from agreement or accurate transmission?
 
 ## 4. Autopoiesis and operational closure
