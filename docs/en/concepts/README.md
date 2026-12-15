@@ -14,6 +14,8 @@ include references.
 
 ## Explanations
 
+- [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md):
+  The relationship between general systems theory and social systems theory
 - [`luhmann-social-systems.md`](luhmann-social-systems.md): A concept guide to
   Luhmann's social systems theory, organized by topic
 - [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,
