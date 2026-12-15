@@ -34,9 +34,52 @@ understood society as a system composed of action and tried to explain social
 structure in terms of the functions a system must fulfill to persist (the
 AGIL scheme).
 
+### The AGIL scheme
+
+The AGIL scheme is a framework that Parsons developed with his collaborators
+in the 1950s. It holds that any system of action must meet the following four
+functional problems (functional requirements) to persist. AGIL is formed from
+their initial letters.
+
+| Function | Problem | Main area in society as a whole |
+| --- | --- | --- |
+| **A: Adaptation** | Obtaining resources from the environment and allocating them within the system. | The economy |
+| **G: Goal attainment** | Setting the system's goals and mobilizing resources toward them. | Politics |
+| **I: Integration** | Coordinating the parts of the system, containing conflict, and keeping the system together. | The societal community, through law and norms |
+| **L: Latent pattern maintenance** | Maintaining values and motivation and passing them on to the next generation and new members. | Family, education, religion |
+
+A and G concern the system's relation to what lies outside it (its
+environment), while I and L concern the system's interior. In addition, A and
+L are on the side that prepares the means for realizing ends (instrumental),
+while G and I are on the side that realizes the ends and the system's unity
+themselves (consummatory).
+
+The scheme is applied repeatedly, not only to society as a whole but also to
+its parts. A company, for example, can be analyzed as persisting by raising
+funds and staff (A), setting and pursuing business goals (G), coordinating its
+departments (I), and maintaining employees' values and motivation to work (L).
+
+### Luhmann's reworking
+
 Luhmann studied with Parsons at Harvard in 1960–61, but later built his own
 social systems theory. While drawing on general systems theory and
 cybernetics, Luhmann replaced several of their central assumptions.
+
+Parsons's theory is called **structural functionalism**. It proceeds in the
+order of first assuming a social structure and then asking which functions are
+fulfilled to maintain that structure.
+
+Luhmann reversed this order and called his own position **functional
+structuralism**. Without presupposing structures, he sought to compare and
+explain structures themselves from the standpoint of function: for a given
+problem, what solutions are possible? Comparing different means that can
+solve the same problem (**functional equivalents**) became central to his
+functional analysis.
+
+Luhmann also did not adopt the AGIL scheme's fixed set of four functions.
+Function systems such as the economy, law, politics, and science are not
+deduced from four functions; they are treated as having differentiated in the
+course of history.
 
 ## Luhmann's position: three levels
 
