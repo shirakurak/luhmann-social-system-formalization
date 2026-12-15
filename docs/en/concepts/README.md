@@ -14,5 +14,7 @@ include references.
 
 ## Explanations
 
+- [`luhmann-social-systems.md`](luhmann-social-systems.md): A concept guide to
+  Luhmann's social systems theory, organized by topic
 - [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,
   temporal properties, fairness, and TLC

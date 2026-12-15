@@ -8,4 +8,5 @@
 
 ## 説明
 
+- [`luhmann-social-systems.md`](luhmann-social-systems.md): ルーマン社会システム論の概念を、テーマごとに整理した解説
 - [`tla-plus.md`](tla-plus.md): TLA+、状態遷移、不変条件、時相的性質、公平性、TLC の基礎
