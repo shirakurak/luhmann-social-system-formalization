@@ -16,6 +16,8 @@ include references.
 
 - [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md):
   The relationship between general systems theory and social systems theory
+- [`luhmann-and-tla-plus.md`](luhmann-and-tla-plus.md): How concepts from
+  Luhmann's social systems theory map onto the TLA+ model
 - [`luhmann-social-systems.md`](luhmann-social-systems.md): A concept guide to
   Luhmann's social systems theory, organized by topic
 - [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,

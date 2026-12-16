@@ -1,6 +1,6 @@
 # TLA+ と時相的性質の説明
 
-この文書では、ルーマンの形式化を読む前に、TLA+ と TLC の基本を小さな例で確認する。
+この文書では、TLA+ と TLC の基本を小さな例で確認する。
 
 ## TLA+ とは
 
@@ -253,19 +253,3 @@ TLC が不変条件や時相的性質に違反すると、反例は遷移の列�
 2. 不変条件を意図的に弱く・強くして、違反の例を作る。
 3. `WF` を外して、活性検証が失敗する例を確認する。
 4. `SF` を追加し、強公平性でのみ成り立つ振る舞いを区別する。
-5. 現在のルーマンモデルの式を、上の基本構文に対応付ける。
-
-## 現在のルーマンモデルとの対応
-
-[`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla)では、
-次の対応関係になる。
-
-- `history`, `boundary`, `disturbance`: 状態変数
-- `Init`: 初期状態
-- `EnvEvent`, `SystemAction`: 行動
-- `Next`: 許される遷移
-- `BoundaryConsistent` など: 不変条件
-- `EventuallyReproduces`: 時相的性質
-- `WF_vars(SystemAction)`: システム遷移の弱公平性
-
-次に読むときは、各式を実行例の `n`、`Increment`、`InBounds` と対応付けるとよい。

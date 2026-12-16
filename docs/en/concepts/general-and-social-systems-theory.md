@@ -126,20 +126,6 @@ communication.
 - Luhmann's "general systems theory" does not simply inherit Bertalanffy's
   general systems theory; it is Luhmann's own reconstruction.
 
-## Relation to this project
-
-Formalization in TLA+ describes a system in the general framework of states
-and transitions, which does not depend on any particular discipline. In that
-sense, the form of the model itself is close to the level of general systems
-theory.
-
-The model becomes a model of a "social system" when its states and
-transitions are interpreted as a chain of communications. For example,
-reading `history` as a sequence of communications is a choice that maps a
-general state-transition form onto the operation specific to social systems.
-For the validity of this mapping, see
-[`../formalization-purpose.md`](../formalization-purpose.md).
-
 **Key point:** General systems theory deals with concepts common to systems in
 general, and social systems theory specifies them for social systems, whose
 operation is communication. In doing so, Luhmann replaced earlier assumptions:

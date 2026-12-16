@@ -1,7 +1,6 @@
 # Explanation of TLA+ and Temporal Properties
 
-This document introduces the basics of TLA+ and TLC using a small example before
-examining the Luhmann formalization.
+This document introduces the basics of TLA+ and TLC using a small example.
 
 ## What TLA+ is
 
@@ -281,20 +280,3 @@ Use this sequence to deepen understanding:
 2. Weaken or strengthen an invariant and construct a violation.
 3. Remove `WF` and confirm that liveness can fail.
 4. Add `SF` and distinguish behavior that requires strong fairness.
-5. Relate expressions in the current Luhmann model to the basic constructions
-   above.
-
-## Correspondence with the current Luhmann model
-
-In [`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla):
-
-- `history`, `boundary`, and `disturbance` are state variables;
-- `Init` describes the initial state;
-- `EnvEvent` and `SystemAction` are actions;
-- `Next` lists permitted transitions;
-- `BoundaryConsistent` and the other invariants are safety properties;
-- `EventuallyReproduces` is a temporal property;
-- `WF_vars(SystemAction)` specifies weak fairness for the system action.
-
-While reading it, relate each formula to `n`, `Increment`, and `InBounds` in
-the executable example.

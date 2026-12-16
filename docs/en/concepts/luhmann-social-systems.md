@@ -213,16 +213,6 @@ directly examining the sender's intentions or what is in the receiver's mind.
 This is also a concrete meaning of "distinguishing people from
 communication," discussed in Section 2.
 
-### Relation to the formalization
-
-In the current TLA+ model, each communication's `understood` is represented as
-a Boolean, and only understood communications are added to `history`. This
-simplifies the idea that understanding completes a communication. The model
-does not, however, include the distinction between information and utterance,
-or the difference between understanding and acceptance/rejection. For what
-this simplification means, see
-[`../formalization-purpose.md`](../formalization-purpose.md).
-
 **Key point:** Communication is a single event constituted by three
 selections: information, utterance, and understanding. Understanding means
 distinguishing information from utterance; it does not mean agreement or
