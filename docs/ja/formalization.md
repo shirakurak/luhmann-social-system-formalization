@@ -46,6 +46,48 @@ Lean や Coq は、より抽象的な定理の証明に適する。Alloy は有�
 コミュニケーションの成功条件として、ルーマンのコミュニケーションの三選択
 （情報、表現、理解）を抽象化したものである。
 
+### 有限状態遷移の定義
+
+有限状態遷移系とは、次の三要素からなるモデルである。
+
+- `S`: 状態の有限集合
+- `S0`: 初期状態の集合。通常は一つの状態である
+- `R`: `S` 上の遷移関係。`(s, s') \in R` は、状態 `s` から次の状態 `s'` に移れることを表す
+
+本モデルでは、各状態は `<<history, boundary, disturbance>>` という変数の組として表される。
+そのため、状態集合は次の形で定義できる。
+
+```text
+S = { <<history, boundary, disturbance>> |
+      history は受理されたコミュニケーションの列,
+      boundary は履歴に現れる識別子の集合,
+      disturbance は DISTURBANCES の要素 }
+```
+
+有限性は、コミュニケーション識別子の集合 `COMMIDS`、攪乱の集合 `DISTURBANCES`、
+履歴の長さの上限 `MAXCOMM` がいずれも有限であることによる。
+したがって、到達可能な状態の数は有限であり、TLC はすべての状態を網羅して検査できる。
+
+TLA+ では、上記の要素を次のように対応させる。
+
+- `S0` は `Init` で定義する
+- `R` は `Next` が定義する遷移関係である
+- `Spec` は初期状態と遷移関係から許される振る舞いを表す
+
+```tla
+Init ==
+  /\ history = <<>>
+  /\ boundary = {}
+  /\ disturbance = "none"
+
+Next == EnvEvent \/ SystemAction
+
+Spec ==
+  /\ Init
+  /\ [][Next]_vars
+  /\ WF_vars(SystemAction)
+```
+
 ## 4. 遷移
 
 ### 環境遷移
