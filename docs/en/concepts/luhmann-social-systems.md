@@ -225,6 +225,106 @@ accurate transmission.
 Explain how a system's operations connect to subsequent operations and thereby
 reproduce the system.
 
+### Core idea
+
+**Autopoiesis** means that a system keeps producing the elements that
+constitute it through the network of its own elements. The concept was
+originally created by the biologists Maturana and Varela to explain living
+systems; Luhmann generalized it and applied it to social systems as well.
+
+For social systems, this means that communication produces further
+communication. In the example from Section 2, the remark "I heard tomorrow's
+meeting has been postponed" is received, and a next remark, "Then will the
+deadline for the materials change too?", comes about. That remark in turn
+calls forth a further reply. What produces the system's elements is not
+someone outside it, but the preceding chain of communications.
+
+What matters here is that a communication is an **event**. A single
+communication passes away the moment it occurs; it does not persist like an
+object. The system therefore exists only as long as further communications
+keep connecting. If no reply follows, the conversation ends, and so does that
+interaction system. A social system is not a building that remains once it
+has been built; it exists by continually producing its operations.
+
+Luhmann held that this form applies not only to social systems but to other
+kinds of systems as well.
+
+| System | Operations (elements that produce further operations) |
+| --- | --- |
+| **Living systems** | Life processes (such as cellular metabolism) |
+| **Psychic systems (consciousness)** | Thoughts and perceptions |
+| **Social systems** | Communications |
+
+### Operational closure
+
+What follows from autopoiesis is **operational closure**. A system's
+operations connect only to operations of the same system. Communication
+connects only to communication, and thought connects only to thought.
+
+For example, even if a meeting participant thinks, "I'm against this
+proposal," that thought alone does not become communication in the meeting.
+Only when it is expressed in speech or an email and understood by other
+participants does it connect to further communication. Conversely, the
+communication exchanged in the meeting does not transfer as it is into the
+participants' minds. Each participant takes it up again as their own thought.
+
+This closure is what draws the boundary between inside and outside. As
+Section 1 explained, what separates a system's inside from its outside is not
+physical location but which events connect to the system's next events.
+Operational closure restates this "whether it connects" from the side of the
+operations.
+
+### Closed does not mean isolated
+
+Operational closure does not mean that a system is cut off from its
+environment. Social systems depend on many conditions in their environment:
+people's minds and bodies, electricity, paper, communication devices, and so
+on. If no participants are present, a conversation cannot continue. What is
+closed is the system's **operations**; it does not follow that the system
+does not rely on its environment.
+
+Events in the environment cannot directly determine a system's operations,
+but they can act on the system as **perturbations**. A perturbed system
+responds through its own operations, in its own way.
+
+- When it starts to rain, the rain itself does not become part of the
+  conversation. Only when someone says, "It's raining," and the other person
+  responds is the rain taken up in the conversation. At that point, the rain
+  is no longer an event in the environment but a topic of communication.
+- How a system responds to the same event differs from system to system. A
+  major accident, for example, is treated by the legal system as a question
+  of legal/illegal, by the economic system as damages or insurance payments,
+  and by the news media as news.
+- Which perturbations a system responds to, and how it treats them, depends
+  on the structures it has built up so far (expectations about what will
+  follow next). The environment does not determine the content of the
+  response.
+
+For this reason, operational closure is also the precondition for being open
+to the environment. Precisely because a system maintains its own boundary
+through its own operations, it can treat events in its environment as
+information for itself. How systems relate to one another in this way is
+discussed in Section 5 under structural coupling.
+
+### Common misunderstandings
+
+- **"Producing itself" does not mean that nothing outside is needed.** The
+  system itself produces its operations, but those operations are supported
+  by conditions in the environment.
+- **Being closed does not mean not changing.** A system's structures can
+  change. That change, however, is not brought in directly from the
+  environment; it happens through the system's own operations in response to
+  perturbations.
+- **The system is not trying to preserve itself with a purpose.** Autopoiesis
+  is a concept that describes the fact that a system continues as long as
+  further operations connect, and ends when they do not.
+
+**Key point:** A social system exists by communication continually producing
+further communication (autopoiesis). Its operations connect only to
+operations of the same system (operational closure), yet the system is not
+isolated from its environment: it is perturbed by events in the environment
+and responds to them in its own way.
+
 - How do events outside the system relate to its operations?
 
 ## 5. Meaning, observation, and structural coupling
