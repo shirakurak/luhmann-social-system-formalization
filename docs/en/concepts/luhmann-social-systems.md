@@ -255,6 +255,17 @@ kinds of systems as well.
 | **Psychic systems (consciousness)** | Thoughts and perceptions |
 | **Social systems** | Communications |
 
+Consider the case of psychic systems concretely. While reading a book, some
+words catch your eye. You think something about them, and from that thought
+another thought arises. Here, the words on the page have not entered your
+mind. The words are events in the environment; prompted by them, the
+consciousness produces a perception as its own operation. That perception
+connects to a thought, and that thought connects to a next thought. Different
+people think different things when seeing the same words, and so does the
+same person at different times. What determines what follows is not the
+words but the preceding flow of thoughts. The same form in which
+communication produces communication is at work within consciousness.
+
 ### Operational closure
 
 What follows from autopoiesis is **operational closure**. A system's
@@ -267,6 +278,15 @@ Only when it is expressed in speech or an email and understood by other
 participants does it connect to further communication. Conversely, the
 communication exchanged in the meeting does not transfer as it is into the
 participants' minds. Each participant takes it up again as their own thought.
+
+What, then, happens when you say what you have been thinking? At the moment
+you speak, the thought does not turn into communication as it is. On the side
+of consciousness, thoughts continue; on the side of the social system, a new
+operation of communication, consisting of utterance and understanding, comes
+about. The two operations occur at the same time, but they are operations of
+different systems. A thought can prompt communication, but it does not become
+part of it. Why consciousness and conversation mesh even though each is
+closed (the role of language) is discussed in Section 5.
 
 This closure is what draws the boundary between inside and outside. As
 Section 1 explained, what separates a system's inside from its outside is not
