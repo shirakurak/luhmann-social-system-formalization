@@ -3,6 +3,28 @@
 This directory contains a small TLA+ model for formalizing and verifying a
 minimal interpretation of Niklas Luhmann's theory of social systems.
 
+## Purpose and research approach
+
+This project uses formalization as one complementary approach to studying
+social systems theory. It makes one interpretation of a theoretical claim
+explicit as model assumptions and transitions, then examines the consequences
+of those choices. The aim is not to prove that Luhmann's theory is true or to
+validate the model against real societies.
+
+The working loop is:
+
+1. Select a theoretical claim.
+2. State how its concepts and assumptions are represented in the model.
+3. Use TLC to check specified properties and explore counterexamples within a
+   finite configuration.
+4. Reconsider the interpretation or model, and compare alternatives where
+   useful.
+
+This approach complements conceptual and textual analysis, as well as empirical
+research. Model checking can reveal consequences and inconsistencies within a
+formalized interpretation; it cannot determine whether that interpretation is
+sociologically adequate.
+
 ## Selected formalism
 
 TLA+ is used because the core claims are state-transition and temporal claims:
@@ -56,7 +78,11 @@ This is an axiomatic abstraction, not a complete reconstruction of Luhmann.
 It does not formalize meaning, media, double contingency, structural coupling,
 power, organizations, or functional subsystems. It also does not encode
 the full Luhmannian difference of system/environment or the sociological
-interpretation of "understanding."
+interpretation of "understanding." In the current model, environmental
+disturbance can change independently but does not affect `SystemAction`.
+Accordingly, the model excludes direct insertion of environmental events into
+the communication history, but does not model how a system responds to
+disturbance or how structural coupling works.
 
 ## Run
 
@@ -133,6 +159,19 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 
 このリポジトリには、ニクラス・ルーマンの社会システム論を最小限に解釈し、形式化・検証するための小規模な TLA+ モデルを収録しています。
 
+## 目的と研究アプローチ
+
+このプロジェクトでは、社会システム理論を研究するための補完的な方法の一つとして形式化を用います。理論上の主張について一つの解釈を選び、それをモデルの前提や遷移として明示したうえで、その選択から何が導かれるかを調べます。ルーマン理論が正しいと証明したり、現実の社会に照らしてモデルの妥当性を確かめたりすることが目的ではありません。
+
+作業は次の循環を基本とします。
+
+1. 理論上の主張を選ぶ。
+2. その概念や前提をモデルでどう表すかを明示する。
+3. TLC で指定した性質を検査し、有限の設定の範囲で反例を探索する。
+4. 解釈やモデルを見直し、必要に応じて別の解釈と比較する。
+
+この方法は、概念・文献の分析や実証研究を補うものです。モデル検査によって、形式化した解釈の帰結や内部の不整合を明らかにできますが、その解釈が社会学的に妥当かどうかは判定できません。
+
 ## 形式手法の選択
 
 この形式化の中心的な主張は、状態遷移と時相的な性質として表現できるため、TLA+ を採用しています。
@@ -174,6 +213,8 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 ## このモデルで示さないこと
 
 これは公理的な抽象モデルであり、ルーマン理論を完全に再構成するものではありません。意味、媒体、二重偶然性、構造的カップリング、権力、組織、機能的部分システムは形式化していません。また、システム／環境のルーマン的な差異や、「理解」の社会学的解釈も表現していません。
+
+現行モデルでは、環境からの攪乱は独立して変化しますが、`SystemAction` には影響しません。したがって、環境の出来事がコミュニケーション履歴に直接追加されないことは表しますが、攪乱に対するシステムの応答や構造的カップリングはモデル化していません。
 
 ## 実行方法
 
