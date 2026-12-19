@@ -6,9 +6,9 @@ represented in the current TLA+ model, and what is not represented.
 Luhmann's concepts themselves are explained in
 [`luhmann-social-systems.md`](luhmann-social-systems.md) and
 [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md);
-the basics of TLA+ and TLC are explained in [`tla-plus.md`](tla-plus.md). For
-whether this mapping is valid, see
-[`../formalization-purpose.md`](../formalization-purpose.md).
+the basics of TLA+ and TLC are explained in [`tla-plus.md`](tla-plus.md). The
+project's research question, provisional claim, model, and limitations are
+presented in [`../formalization.md`](../formalization.md).
 
 ## General systems theory and the TLA+ model
 

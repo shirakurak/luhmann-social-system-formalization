@@ -2,7 +2,7 @@
 
 この文書では、ルーマンの社会システム論の概念が、現在の TLA+ モデルでどう表されているか、また何が表されていないかを説明する。
 
-ルーマンの概念そのものは [`luhmann-social-systems.md`](luhmann-social-systems.md) と [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md)、TLA+ と TLC の基本は [`tla-plus.md`](tla-plus.md) で説明している。この対応づけが妥当かどうかは [`../formalization-purpose.md`](../formalization-purpose.md) を参照。
+ルーマンの概念そのものは [`luhmann-social-systems.md`](luhmann-social-systems.md) と [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md)、TLA+ と TLC の基本は [`tla-plus.md`](tla-plus.md) で説明している。プロジェクトの研究の問い、暫定的な中心主張、モデル、限界は [`../formalization.md`](../formalization.md) を参照。
 
 ## 一般システム理論と TLA+ モデル
 

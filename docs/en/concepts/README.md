@@ -1,9 +1,9 @@
 # Concept Notes
 
-This directory contains supporting explanations of concepts related to
-Luhmann's social systems theory, TLA+, and other relevant topics. For the
-project's central research question, provisional claim, method, and scope, see
-the [research framework](../formalization-purpose.md).
+This directory contains supplementary explanations of concepts related to
+Luhmann's social systems theory, TLA+, and other relevant topics. The main
+research document, including its question, provisional claim, method, model,
+and verification, is the [formalization report](../formalization.md).
 
 Use it for explanations of concepts and terms, questions, and references—not
 for formal specifications or verification results. Formalization artifacts

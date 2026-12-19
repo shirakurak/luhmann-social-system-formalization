@@ -1,10 +1,35 @@
-# Luhmann's Social Systems Theory: Core Formalization Report
+# Luhmann's Social Systems Theory: Research Framework and Core Formalization
 
-This report documents the current model and its verification. For the
-project's central research question, provisional claim, method, and scope,
-see the [research framework](./formalization-purpose.md).
+## 1. Research question and central claim
 
-## 1. Scope and claims
+This paper asks how one interpretation of self-reproduction and operational
+closure in Luhmann's social systems theory can be represented as a finite
+state-transition model under explicit assumptions. It also asks what checking
+such a model can reveal about the interpretation's assumptions, consequences,
+and limits.
+
+The provisional central claim is methodological: formalization can make the
+mapping from theoretical concepts to model elements explicit, and model
+checking can examine properties and counterexamples within a specified finite
+model. The resulting evidence concerns the formalized interpretation; it does
+not establish that the interpretation is sociologically adequate or that
+Luhmann's theory is true of real societies.
+
+This approach complements, rather than replaces, textual interpretation,
+conceptual analysis, and empirical research. Formalization requires choices
+about what counts as a state, operation, transition, and property to be
+checked. Making those choices explicit helps distinguish claims drawn from
+the theory from assumptions introduced to build the model. TLC exhaustively
+explores reachable states in a finite configuration and provides concrete
+counterexamples when a checked property fails.
+
+The research proceeds iteratively: clarify a theoretical claim against
+relevant sources, state the modeling choices, specify the model in TLA+, and
+examine TLC's results and counterexamples before revisiting the interpretation
+or model. Where useful, alternative assumptions or representations can be
+compared.
+
+## 2. Scope and claims
 
 This work formalizes the following core ideas from Luhmann's social systems
 theory as a finite-state transition system:
@@ -18,7 +43,7 @@ theory as a finite-state transition system:
 The model is not a complete reconstruction of Luhmann's theory. It is a
 minimal core designed to be verifiable.
 
-## 2. Formal method
+## 3. Formal method
 
 TLA+ was chosen because the subject can be expressed in terms of state
 transitions, reachable states, invariants, and temporal reachability, rather
@@ -38,7 +63,7 @@ Lean and Coq are better suited to proving more abstract theorems. Alloy is
 well suited to counterexample exploration over finite structures, but TLA+ is
 more direct for the reachability and fairness properties considered here.
 
-## 3. State space
+## 4. State space
 
 The state variables are:
 
@@ -57,7 +82,7 @@ whether it was agreed with. In the model, this state is an abstraction of
 Luhmann's three selections of communication (information, utterance, and
 understanding), used as a success condition for communication.
 
-## 4. Transitions
+## 5. Transitions
 
 ### Environment transition
 
@@ -82,7 +107,7 @@ following conditions:
 Thus, the system does not generate an internal state directly from an external
 event; it selects a new communication in relation to the existing sequence.
 
-## 5. Properties checked
+## 6. Properties checked
 
 ### Invariants
 
@@ -107,7 +132,7 @@ The property is expressed as:
 EventuallyReproduces == <> (Len(history) = MAXCOMM)
 ```
 
-## 6. TLC verification results
+## 7. TLC verification results
 
 The configuration is:
 
@@ -127,7 +152,7 @@ The verification confirmed:
 This is exhaustive model checking for the finite configuration; it is not a
 mathematical proof of a general proposition.
 
-## 7. Interpretive assumptions
+## 8. Interpretive assumptions
 
 The model assumes that:
 
@@ -141,7 +166,7 @@ The model assumes that:
 These are working assumptions used to make a core aspect of Luhmann's theory
 verifiable.
 
-## 8. Limitations
+## 9. Limitations and next steps
 
 The following concepts are not formalized:
 
@@ -157,7 +182,20 @@ The following concepts are not formalized:
 Therefore, the model should be understood as verifying one aspect of Luhmann's
 theory, not the theory as a whole.
 
-## 9. Possible extensions
+In the current model, `disturbance` can change, but `SystemAction` does not use
+its value. The model therefore rules out direct insertion of environmental
+events into the communication history, but does not represent how a system
+responds to a disturbance or how structural coupling works. In addition, some
+checked properties are enforced by the transition conditions themselves, so
+the absence of violations is not an independent validation of those
+assumptions.
+
+Further work should make the relationship between source claims, modeling
+choices, and checked properties more explicit, and compare how alternative
+representations or assumptions affect the results. Each extension should
+state which theoretical claim it is intended to clarify.
+
+## 10. Possible extensions
 
 The next step could be to extend the core model gradually to structural
 coupling and organizations:
@@ -167,3 +205,12 @@ coupling and organizations:
 3. An organizational model representing decisions as sequences of
    communication.
 4. Finite models of media and differentiated codes.
+
+## How the repository documents fit together
+
+This paper is the main document, bringing together the research question,
+provisional central claim, method, current model and verification, and
+limitations. Supporting explanations of concepts, theory, TLA+, and
+references are in [`concepts/`](./concepts/README.md), while the executable
+specification is in [`../../specs/`](../../specs/). The verification log is
+available at [`../../verification/tlc.log`](../../verification/tlc.log).

@@ -25,8 +25,9 @@ research. Model checking can reveal consequences and inconsistencies within a
 formalized interpretation; it cannot determine whether that interpretation is
 sociologically adequate.
 
-For the central research question, provisional claim, method, and scope, start
-with [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md).
+The main research document, including the research question, provisional
+central claim, method, model, and verification, is
+[`docs/en/formalization.md`](docs/en/formalization.md).
 
 ## Selected formalism
 
@@ -121,13 +122,13 @@ For a repeatable verification run:
 ./scripts/run_tlc.sh
 ```
 
-The central research framework is available in Japanese at
-[`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md) and in
-English at [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md).
-The current model and its verification are documented in Japanese at
+The main research document is available in Japanese at
 [`docs/ja/formalization.md`](docs/ja/formalization.md) and in English at
-[`docs/en/formalization.md`](docs/en/formalization.md). The verification log is
-stored in [`verification/tlc.log`](verification/tlc.log).
+[`docs/en/formalization.md`](docs/en/formalization.md). It brings together the
+research question, provisional central claim, method, model, and verification.
+Supporting concept explanations are in [`docs/ja/concepts/`](docs/ja/concepts/)
+and [`docs/en/concepts/`](docs/en/concepts/). The verification log is stored in
+[`verification/tlc.log`](verification/tlc.log).
 Documentation under `docs/ja/` and `docs/en/` follows the same directory structure.
 
 ## TLA+ explanation
@@ -167,7 +168,7 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 
 このプロジェクトでは、社会システム理論を研究するための補完的な方法の一つとして形式化を用います。理論上の主張について一つの解釈を選び、それをモデルの前提や遷移として明示したうえで、その選択から何が導かれるかを調べます。ルーマン理論が正しいと証明したり、現実の社会に照らしてモデルの妥当性を確かめたりすることが目的ではありません。
 
-研究の問い、暫定的な主張、方法、対象範囲の詳細は、[中心文書](docs/ja/formalization-purpose.md)を参照してください。
+研究の問い、暫定的な中心主張、方法、モデル、検証結果をまとめた主文書は、[形式化レポート](docs/ja/formalization.md)です。
 
 作業は次の循環を基本とします。
 
@@ -256,7 +257,7 @@ java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ./scripts/run_tlc.sh
 ```
 
-研究の問い、暫定的な主張、方法、対象範囲を示す中心文書は、日本語版の [`docs/ja/formalization-purpose.md`](docs/ja/formalization-purpose.md) と英語版の [`docs/en/formalization-purpose.md`](docs/en/formalization-purpose.md) です。現在のモデルと検証結果は、日本語版の [`docs/ja/formalization.md`](docs/ja/formalization.md) と英語版の [`docs/en/formalization.md`](docs/en/formalization.md) に、検証ログは [`verification/tlc.log`](verification/tlc.log) にあります。`docs/ja/` と `docs/en/` は同じディレクトリ構成にします。
+主文書は、日本語版の [`docs/ja/formalization.md`](docs/ja/formalization.md) と英語版の [`docs/en/formalization.md`](docs/en/formalization.md) です。研究の問い、暫定的な中心主張、方法、現在のモデルと検証結果、限界をまとめています。補助的な概念説明は [`docs/ja/concepts/`](docs/ja/concepts/) と [`docs/en/concepts/`](docs/en/concepts/) に、検証ログは [`verification/tlc.log`](verification/tlc.log) にあります。`docs/ja/` と `docs/en/` は同じディレクトリ構成にします。
 
 ## TLA+ の説明
 
