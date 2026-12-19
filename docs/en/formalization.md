@@ -1,5 +1,9 @@
 # Luhmann's Social Systems Theory: Core Formalization Report
 
+This report documents the current model and its verification. For the
+project's central research question, provisional claim, method, and scope,
+see the [research framework](./formalization-purpose.md).
+
 ## 1. Scope and claims
 
 This work formalizes the following core ideas from Luhmann's social systems
