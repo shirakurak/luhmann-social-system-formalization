@@ -249,11 +249,19 @@ calls forth a further reply. What produces the system's elements is not
 someone outside it, but the preceding chain of communications.
 
 What matters here is that a communication is an **event**. A single
-communication passes away the moment it occurs; it does not persist like an
-object. The system therefore exists only as long as further communications
-keep connecting. If no reply follows, the conversation ends, and so does that
-interaction system. A social system is not a building that remains once it
-has been built; it exists by continually producing its operations.
+Here, "event" means an operation that occurs at a particular moment and does
+not persist afterward as the same operation. A single communication passes
+away the moment it occurs; it does not persist like an object. This does not
+mean that the content of an utterance or its record disappears. Recordings,
+minutes, and emails can remain, but these records are distinct from the
+communicative event in which information, utterance, and understanding come
+together. If a record is later taken up as a topic, the communication that
+occurs then is a new event prompted by the earlier one, not the persistence
+of the original event. The system therefore exists only as long as further
+communications keep connecting. If no reply follows, the conversation ends,
+and so does that interaction system. A social system is not a building that
+remains once it has been built; it exists by continually producing its
+operations.
 
 Luhmann held that this form applies not only to social systems but to other
 kinds of systems as well.
