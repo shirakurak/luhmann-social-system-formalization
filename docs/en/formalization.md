@@ -4,21 +4,26 @@
 
 - [1. Introduction](#1-introduction)
   - [1.1. Research question and central claim](#11-research-question-and-central-claim)
-- [2. Theoretical scope and formalization approach](#2-theoretical-scope-and-formalization-approach)
+- [2. Theoretical scope and core concepts](#2-theoretical-scope-and-core-concepts)
   - [2.1. Scope and claims](#21-scope-and-claims)
-  - [2.2. Formal method](#22-formal-method)
-- [3. State space](#3-state-space)
-  - [3.1. Definition of a finite-state transition system](#31-definition-of-a-finite-state-transition-system)
-- [4. Transitions](#4-transitions)
-  - [4.1. Environment transition](#41-environment-transition)
-  - [4.2. System transition](#42-system-transition)
-- [5. Properties checked](#5-properties-checked)
-  - [5.1. Invariants](#51-invariants)
-  - [5.2. Temporal property](#52-temporal-property)
-- [6. TLC verification results](#6-tlc-verification-results)
-- [7. Interpretive assumptions](#7-interpretive-assumptions)
-- [8. Limitations and next steps](#8-limitations-and-next-steps)
-- [9. Possible extensions](#9-possible-extensions)
+  - [2.2. Core concepts used in this paper](#22-core-concepts-used-in-this-paper)
+  - [2.3. Scope and omissions](#23-scope-and-omissions)
+- [3. Foundations of the formalization](#3-foundations-of-the-formalization)
+  - [3.1. Mapping between theory and model elements](#31-mapping-between-theory-and-model-elements)
+  - [3.2. Formal method](#32-formal-method)
+- [4. State space](#4-state-space)
+  - [4.1. State variables and communication](#41-state-variables-and-communication)
+  - [4.2. Definition of a finite-state transition system](#42-definition-of-a-finite-state-transition-system)
+- [5. Transitions](#5-transitions)
+  - [5.1. Environment transition](#51-environment-transition)
+  - [5.2. System transition](#52-system-transition)
+- [6. Properties checked](#6-properties-checked)
+  - [6.1. Invariants](#61-invariants)
+  - [6.2. Temporal property](#62-temporal-property)
+- [7. TLC verification results](#7-tlc-verification-results)
+- [8. Interpretive assumptions](#8-interpretive-assumptions)
+- [9. Limitations and next steps](#9-limitations-and-next-steps)
+- [10. Possible extensions](#10-possible-extensions)
 - [How the repository documents fit together](#how-the-repository-documents-fit-together)
 
 ## 1. Introduction
@@ -52,7 +57,7 @@ examine TLC's results and counterexamples before revisiting the interpretation
 or model. Where useful, alternative assumptions or representations can be
 compared.
 
-## 2. Theoretical scope and formalization approach
+## 2. Theoretical scope and core concepts
 
 ### 2.1. Scope and claims
 
@@ -68,7 +73,56 @@ theory as a finite-state transition system:
 The model is not a complete reconstruction of Luhmann's theory. It is a
 minimal core designed to be verifiable.
 
-### 2.2. Formal method
+### 2.2. Core concepts used in this paper
+
+- **Self-reproduction**: communications, as elements of a social system,
+  connect through preceding communications to subsequent communications.
+- **Operational closure**: communications are not injected directly from the
+  environment; they connect through communications selected within the system.
+- **Continuity of communication**: individual communications do not exist
+  in isolation but accumulate as a history that preserves predecessor relations.
+- **System boundary**: the boundary that distinguishes the system from its
+  environment is represented as the set of communications accepted internally.
+
+These are the core concepts narrowed into a verifiable form; they do not
+reproduce Luhmann's theory as a whole. For example, self-reproduction here
+does not prove the continuation of society as a whole. It means that the
+communication history can be extended for a finite number of steps under the
+same rules.
+
+### 2.3. Scope and omissions
+
+This paper does not formalize double contingency, the distinction between
+meaning and information, structural coupling, media, organizations, or
+functional differentiation in detail. These concepts are theoretically
+important but are not represented sufficiently by the variables and transition
+rules in the current model.
+
+Narrowing the scope makes the state space, transitions, and properties of the
+minimal core explicit. The omitted concepts are not disregarded as irrelevant;
+they remain issues to be addressed in separate models and verification efforts.
+
+## 3. Foundations of the formalization
+
+### 3.1. Mapping between theory and model elements
+
+Before defining the state space, this paper makes the following mapping
+explicit:
+
+| Theoretical concept | Representation in the current model | Meaning of the mapping |
+|---|---|---|
+| Communication sequence | Sequence `history` | Keeps accepted communications in an ordered sequence |
+| System boundary | Set `boundary` of identifiers | Keeps communications appearing in history as internal elements |
+| Environmental disturbance | `disturbance` | Represents an exogenous value drawn from a finite set |
+| Operational closure | Separation of environment and system transitions | The environment does not directly append to history or boundary |
+| Successful communication | `understood = TRUE` | Treats understanding as a condition for acceptance, not as agreement |
+| Continuation of the sequence | `predecessor` and the previous identifier | Requires every new communication to preserve a predecessor relation |
+
+This mapping is not merely a supplement explaining the state variables. It
+states how the theoretical concepts are interpreted and how much abstraction
+was introduced.
+
+### 3.2. Formal method
 
 TLA+ was chosen because the subject can be expressed in terms of state
 transitions, reachable states, invariants, and temporal reachability, rather
@@ -88,7 +142,9 @@ Lean and Coq are better suited to proving more abstract theorems. Alloy is
 well suited to counterexample exploration over finite structures, but TLA+ is
 more direct for the reachability and fairness properties considered here.
 
-## 3. State space
+## 4. State space
+
+### 4.1. State variables and communication
 
 The state variables are:
 
@@ -107,7 +163,7 @@ whether it was agreed with. In the model, this state is an abstraction of
 Luhmann's three selections of communication (information, utterance, and
 understanding), used as a success condition for communication.
 
-### 3.1. Definition of a finite-state transition system
+### 4.2. Definition of a finite-state transition system
 
 A finite-state transition system is a model consisting of the following three
 elements:
@@ -154,9 +210,9 @@ Spec ==
   /\ WF_vars(SystemAction)
 ```
 
-## 4. Transitions
+## 5. Transitions
 
-### 4.1. Environment transition
+### 5.1. Environment transition
 
 The environment transition updates only `disturbance`.
 
@@ -166,7 +222,7 @@ The environment transition updates only `disturbance`.
 This makes explicit the closure assumption that the environment does not
 directly add elements to the system's communication history.
 
-### 4.2. System transition
+### 5.2. System transition
 
 The system transition appends only communications that satisfy all of the
 following conditions:
@@ -179,9 +235,9 @@ following conditions:
 Thus, the system does not generate an internal state directly from an external
 event; it selects a new communication in relation to the existing sequence.
 
-## 5. Properties checked
+## 6. Properties checked
 
-### 5.1. Invariants
+### 6.1. Invariants
 
 - `BoundaryConsistent`: the boundary is exactly the set of identifiers in the
   history.
@@ -193,7 +249,7 @@ event; it selects a new communication in relation to the existing sequence.
 - `SelfReproducing`: the latest communication refers to the initial
   predecessor marker or to a communication already in the history.
 
-### 5.2. Temporal property
+### 6.2. Temporal property
 
 - Under weak fairness, if the system transition remains possible, the model
   eventually reaches the finite horizon.
@@ -204,7 +260,7 @@ The property is expressed as:
 EventuallyReproduces == <> (Len(history) = MAXCOMM)
 ```
 
-## 6. TLC verification results
+## 7. TLC verification results
 
 The configuration is:
 
@@ -224,7 +280,7 @@ The verification confirmed:
 This is exhaustive model checking for the finite configuration; it is not a
 mathematical proof of a general proposition.
 
-## 7. Interpretive assumptions
+## 8. Interpretive assumptions
 
 The model assumes that:
 
@@ -238,7 +294,7 @@ The model assumes that:
 These are working assumptions used to make a core aspect of Luhmann's theory
 verifiable.
 
-## 8. Limitations and next steps
+## 9. Limitations and next steps
 
 The following concepts are not formalized:
 
@@ -267,7 +323,7 @@ choices, and checked properties more explicit, and compare how alternative
 representations or assumptions affect the results. Each extension should
 state which theoretical claim it is intended to clarify.
 
-## 9. Possible extensions
+## 10. Possible extensions
 
 The next step could be to extend the core model gradually to structural
 coupling and organizations:
