@@ -21,5 +21,8 @@ include references.
   Luhmann's social systems theory map onto the TLA+ model
 - [`luhmann-social-systems.md`](luhmann-social-systems.md): A concept guide to
   Luhmann's social systems theory, organized by topic
+- [`mathematical-model.md`](mathematical-model.md): A strict definition of the
+  constants, state variables, ranges, state space, transition relation, and
+  reachable states in the current model
 - [`tla-plus.md`](tla-plus.md): TLA+ basics, state transitions, invariants,
   temporal properties, fairness, and TLC

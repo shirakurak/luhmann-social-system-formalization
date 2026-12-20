@@ -190,6 +190,10 @@ The tuple of state variables is
 
 `understood` represents acceptance into the history, not agreement.
 
+The strict definitions of constants, state variables, ranges, the state space,
+the transition relation, and reachable states are collected in
+[Mathematical Definition of the Current Model](./concepts/mathematical-model.md).
+
 ### 3.4. Mapping to TLA+
 
 The elements of the finite-state transition system map to TLA+ as follows:

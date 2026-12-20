@@ -11,4 +11,5 @@
 - [`general-and-social-systems-theory.md`](general-and-social-systems-theory.md): 一般システム理論と社会システム理論の関係
 - [`luhmann-and-tla-plus.md`](luhmann-and-tla-plus.md): ルーマン社会システム論の概念と TLA+ モデルの対応
 - [`luhmann-social-systems.md`](luhmann-social-systems.md): ルーマン社会システム論の概念を、テーマごとに整理した解説
+- [`mathematical-model.md`](mathematical-model.md): 現行モデルの定数、状態変数、値域、状態空間、遷移関係、到達可能状態の厳密な定義
 - [`tla-plus.md`](tla-plus.md): TLA+、状態遷移、不変条件、時相的性質、公平性、TLC の基礎
