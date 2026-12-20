@@ -1,5 +1,26 @@
 # Luhmann's Social Systems Theory: Research Framework and Core Formalization
 
+## Contents
+
+- [1. Introduction](#1-introduction)
+  - [1.1. Research question and central claim](#11-research-question-and-central-claim)
+- [2. Theoretical scope and formalization approach](#2-theoretical-scope-and-formalization-approach)
+  - [2.1. Scope and claims](#21-scope-and-claims)
+  - [2.2. Formal method](#22-formal-method)
+- [3. State space](#3-state-space)
+  - [3.1. Definition of a finite-state transition system](#31-definition-of-a-finite-state-transition-system)
+- [4. Transitions](#4-transitions)
+  - [4.1. Environment transition](#41-environment-transition)
+  - [4.2. System transition](#42-system-transition)
+- [5. Properties checked](#5-properties-checked)
+  - [5.1. Invariants](#51-invariants)
+  - [5.2. Temporal property](#52-temporal-property)
+- [6. TLC verification results](#6-tlc-verification-results)
+- [7. Interpretive assumptions](#7-interpretive-assumptions)
+- [8. Limitations and next steps](#8-limitations-and-next-steps)
+- [9. Possible extensions](#9-possible-extensions)
+- [How the repository documents fit together](#how-the-repository-documents-fit-together)
+
 ## 1. Introduction
 
 ### 1.1. Research question and central claim
