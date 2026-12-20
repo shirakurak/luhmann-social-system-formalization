@@ -31,7 +31,9 @@ examine TLC's results and counterexamples before revisiting the interpretation
 or model. Where useful, alternative assumptions or representations can be
 compared.
 
-### 1.2. Scope and claims
+## 2. Theoretical scope and formalization approach
+
+### 2.1. Scope and claims
 
 This work formalizes the following core ideas from Luhmann's social systems
 theory as a finite-state transition system:
@@ -45,7 +47,7 @@ theory as a finite-state transition system:
 The model is not a complete reconstruction of Luhmann's theory. It is a
 minimal core designed to be verifiable.
 
-### 1.3. Formal method
+### 2.2. Formal method
 
 TLA+ was chosen because the subject can be expressed in terms of state
 transitions, reachable states, invariants, and temporal reachability, rather
@@ -65,7 +67,7 @@ Lean and Coq are better suited to proving more abstract theorems. Alloy is
 well suited to counterexample exploration over finite structures, but TLA+ is
 more direct for the reachability and fairness properties considered here.
 
-## 2. State space
+## 3. State space
 
 The state variables are:
 
@@ -84,7 +86,7 @@ whether it was agreed with. In the model, this state is an abstraction of
 Luhmann's three selections of communication (information, utterance, and
 understanding), used as a success condition for communication.
 
-### 2.1. Definition of a finite-state transition system
+### 3.1. Definition of a finite-state transition system
 
 A finite-state transition system is a model consisting of the following three
 elements:
@@ -131,9 +133,9 @@ Spec ==
   /\ WF_vars(SystemAction)
 ```
 
-## 3. Transitions
+## 4. Transitions
 
-### 3.1. Environment transition
+### 4.1. Environment transition
 
 The environment transition updates only `disturbance`.
 
@@ -143,7 +145,7 @@ The environment transition updates only `disturbance`.
 This makes explicit the closure assumption that the environment does not
 directly add elements to the system's communication history.
 
-### 3.2. System transition
+### 4.2. System transition
 
 The system transition appends only communications that satisfy all of the
 following conditions:
@@ -156,9 +158,9 @@ following conditions:
 Thus, the system does not generate an internal state directly from an external
 event; it selects a new communication in relation to the existing sequence.
 
-## 4. Properties checked
+## 5. Properties checked
 
-### 4.1. Invariants
+### 5.1. Invariants
 
 - `BoundaryConsistent`: the boundary is exactly the set of identifiers in the
   history.
@@ -170,7 +172,7 @@ event; it selects a new communication in relation to the existing sequence.
 - `SelfReproducing`: the latest communication refers to the initial
   predecessor marker or to a communication already in the history.
 
-### 4.2. Temporal property
+### 5.2. Temporal property
 
 - Under weak fairness, if the system transition remains possible, the model
   eventually reaches the finite horizon.
@@ -181,7 +183,7 @@ The property is expressed as:
 EventuallyReproduces == <> (Len(history) = MAXCOMM)
 ```
 
-## 5. TLC verification results
+## 6. TLC verification results
 
 The configuration is:
 
@@ -201,7 +203,7 @@ The verification confirmed:
 This is exhaustive model checking for the finite configuration; it is not a
 mathematical proof of a general proposition.
 
-## 6. Interpretive assumptions
+## 7. Interpretive assumptions
 
 The model assumes that:
 
@@ -215,7 +217,7 @@ The model assumes that:
 These are working assumptions used to make a core aspect of Luhmann's theory
 verifiable.
 
-## 7. Limitations and next steps
+## 8. Limitations and next steps
 
 The following concepts are not formalized:
 
@@ -244,7 +246,7 @@ choices, and checked properties more explicit, and compare how alternative
 representations or assumptions affect the results. Each extension should
 state which theoretical claim it is intended to clarify.
 
-## 8. Possible extensions
+## 9. Possible extensions
 
 The next step could be to extend the core model gradually to structural
 coupling and organizations:
