@@ -8,12 +8,15 @@
   - [2.1. Scope and claims](#21-scope-and-claims)
   - [2.2. Core concepts used in this paper](#22-core-concepts-used-in-this-paper)
   - [2.3. Scope and omissions](#23-scope-and-omissions)
+  - [2.4. Formal method](#24-formal-method)
 - [3. Foundations of the formalization](#3-foundations-of-the-formalization)
   - [3.1. Mapping between theory and model elements](#31-mapping-between-theory-and-model-elements)
-  - [3.2. Formal method](#32-formal-method)
+  - [3.2. Definition of a finite-state transition system](#32-definition-of-a-finite-state-transition-system)
+  - [3.3. Definition of state variables](#33-definition-of-state-variables)
+  - [3.4. Mapping to TLA+](#34-mapping-to-tla)
 - [4. State space](#4-state-space)
-  - [4.1. State variables and communication](#41-state-variables-and-communication)
-  - [4.2. Definition of a finite-state transition system](#42-definition-of-a-finite-state-transition-system)
+  - [4.1. State set of the current model](#41-state-set-of-the-current-model)
+  - [4.2. Finiteness and initial state](#42-finiteness-and-initial-state)
 - [5. Transitions](#5-transitions)
   - [5.1. Environment transition](#51-environment-transition)
   - [5.2. System transition](#52-system-transition)
@@ -102,6 +105,26 @@ Narrowing the scope makes the state space, transitions, and properties of the
 minimal core explicit. The omitted concepts are not disregarded as irrelevant;
 they remain issues to be addressed in separate models and verification efforts.
 
+### 2.4. Formal method
+
+TLA+ was chosen because the subject can be expressed in terms of state
+transitions, reachable states, invariants, and temporal reachability, rather
+than primarily as a type system or proof calculus.
+
+TLC enumerates reachable states in a finite model and returns a concrete
+transition trace if it finds a counterexample. In particular, it can check:
+
+- preservation of operational closure;
+- consistency between the boundary and the history;
+- prevention of duplicate communications;
+- the absence of direct injection of environmental disturbances;
+- reachability of reproduction within a finite number of steps under weak
+  fairness.
+
+Lean and Coq are better suited to proving more abstract theorems. Alloy is
+well suited to counterexample exploration over finite structures, but TLA+ is
+more direct for the reachability and fairness properties considered here.
+
 ## 3. Foundations of the formalization
 
 ### 3.1. Mapping between theory and model elements
@@ -122,48 +145,7 @@ This mapping is not merely a supplement explaining the state variables. It
 states how the theoretical concepts are interpreted and how much abstraction
 was introduced.
 
-### 3.2. Formal method
-
-TLA+ was chosen because the subject can be expressed in terms of state
-transitions, reachable states, invariants, and temporal reachability, rather
-than primarily as a type system or proof calculus.
-
-TLC enumerates reachable states in a finite model and returns a concrete
-transition trace if it finds a counterexample. In particular, it can check:
-
-- preservation of operational closure;
-- consistency between the boundary and the history;
-- prevention of duplicate communications;
-- the absence of direct injection of environmental disturbances;
-- reachability of reproduction within a finite number of steps under weak
-  fairness.
-
-Lean and Coq are better suited to proving more abstract theorems. Alloy is
-well suited to counterexample exploration over finite structures, but TLA+ is
-more direct for the reachability and fairness properties considered here.
-
-## 4. State space
-
-### 4.1. State variables and communication
-
-The state variables are:
-
-- `history`: the sequence of accepted communications;
-- `boundary`: the set of communication identifiers appearing in the history;
-- `disturbance`: a disturbance originating from the environment.
-
-A communication has the following fields:
-
-- `id`
-- `predecessor`
-- `understood`
-
-`understood` represents whether the communication was understood, but not
-whether it was agreed with. In the model, this state is an abstraction of
-Luhmann's three selections of communication (information, utterance, and
-understanding), used as a success condition for communication.
-
-### 4.2. Definition of a finite-state transition system
+### 3.2. Definition of a finite-state transition system
 
 A finite-state transition system is a model consisting of the following three
 elements:
@@ -173,23 +155,44 @@ elements:
 - `R`: a transition relation on `S`; `(s, s') \in R` means that the state
   moves from `s` to the next state `s'`.
 
-In this model, each state is represented as the tuple of variables
-`<<history, boundary, disturbance>>`. The state set can therefore be defined
-as follows:
+If variables `v1, ..., vn` represent the state, a state can be expressed as
+a tuple of the values of those variables. Formally, the state space can be
+written as:
 
 ```text
-S = { <<history, boundary, disturbance>> |
-      history is a sequence of accepted communications,
-      boundary is the set of identifiers appearing in history,
-      disturbance is an element of DISTURBANCES }
+S ⊆ Val(v1) × ... × Val(vn)
 ```
 
-Finiteness follows because the set of communication identifiers `COMMIDS`,
-the set of disturbances `DISTURBANCES`, and the upper bound on history length
-`MAXCOMM` are all finite. Consequently, the number of reachable states is
-finite, and TLC can exhaustively check all of them.
+The set of reachable states is defined from the initial states `S0` and the
+transition relation `R`. The transition system itself is therefore represented
+as `(S, S0, R)`.
 
-TLA+ maps the elements above as follows:
+### 3.3. Definition of state variables
+
+A state variable is a variable that has a value in each state and whose value
+may change after a transition. In state `s`, the value of a state variable
+`x` can be written as `s.x` or `x(s)`. Constants remain fixed throughout the
+specification, whereas state variables may take different values in different
+states.
+
+The state variables in the current model are:
+
+- `history`: the finite sequence of accepted communications;
+- `boundary`: the finite set of communication identifiers appearing in history;
+- `disturbance`: an environmental disturbance.
+
+The tuple of state variables is
+`<<history, boundary, disturbance>>`. A communication has the following fields:
+
+- `id`: the communication identifier;
+- `predecessor`: the identifier of the preceding communication;
+- `understood`: whether the communication was understood.
+
+`understood` represents acceptance into the history, not agreement.
+
+### 3.4. Mapping to TLA+
+
+The elements of the finite-state transition system map to TLA+ as follows:
 
 - `S0` is defined by `Init`;
 - `R` is the transition relation defined by `Next`;
@@ -209,6 +212,35 @@ Spec ==
   /\ [][Next]_vars
   /\ WF_vars(SystemAction)
 ```
+
+## 4. State space
+
+### 4.1. State set of the current model
+
+In this model, each state is represented as the tuple of variables
+`<<history, boundary, disturbance>>`. The state set can therefore be defined
+as follows:
+
+```text
+S = { <<history, boundary, disturbance>> |
+      history is a sequence of accepted communications,
+      boundary is the set of identifiers appearing in history,
+      disturbance is an element of DISTURBANCES }
+```
+
+### 4.2. Finiteness and initial state
+
+Finiteness follows because the set of communication identifiers `COMMIDS`,
+the set of disturbances `DISTURBANCES`, and the upper bound on history length
+`MAXCOMM` are all finite.
+
+The initial state is
+`S0 = { <<<<>>, {}, "none">> }`: history and boundary are empty, and
+disturbance is `"none"`. The reachable states are those that can be reached
+from `S0` through `Next`.
+
+Consequently, the number of reachable states is finite, and TLC can
+exhaustively check them.
 
 ## 5. Transitions
 
