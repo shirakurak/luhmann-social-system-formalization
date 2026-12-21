@@ -5,6 +5,114 @@ by giving a strict set-theoretic description of the state space and transition
 relation. It defines the current finite model, not a complete mathematical
 reconstruction of Luhmann's theory.
 
+## Notation
+
+This document uses the notation for tuples and records and two ways of
+building a new set from a set `S`.
+
+### Tuples `<<…>>`
+
+`<<a, b, c>>` denotes a tuple (an ordered group of values) in TLA+. It
+corresponds to `(a, b, c)` in mathematics.
+
+In TLA+, a tuple is the same thing as a sequence: a function whose domain is
+`1..n`.
+
+```text
+<<a, b, c>> : {1, 2, 3} → values
+<<a, b, c>>[1] = a
+<<a, b, c>>[2] = b
+<<a, b, c>>[3] = c
+```
+
+Indices start at `1`. Because `0` is not in the domain, the value of
+`<<a, b, c>>[0]` is undefined. The tuple with no elements is the empty
+sequence `<<>>`.
+
+This document uses tuples in the following places:
+
+- the tuple of state variables `vars = <<history, boundary, disturbance>>`,
+  where `vars[2]` is `boundary`;
+- a state `s = <<h, b, d>>`;
+- values of history, such as `<< [id ↦ 2, …], [id ↦ 1, …] >>`.
+
+`vars` groups the three state variables into one value. This lets the single
+expression `vars' = vars` state that none of the three state variables changes.
+`[][Next]_vars` states that every step either satisfies `Next` or leaves
+`vars` unchanged (stuttering).
+
+### Records `[…]`
+
+A record is a value that has one value for each field name. TLA+ writes a
+single record with `↦` and a set of records with `:`.
+
+```text
+[id ↦ 2, predecessor ↦ 0, understood ↦ TRUE]
+[id: COMMIDS, predecessor: COMMIDS ∪ {0}, understood: BOOLEAN]
+```
+
+The first is a single record, and each field holds one value. The second is a
+set of records, and each field holds a set. The second denotes the set of all
+records that can be built by choosing one element of each field's set.
+`BOOLEAN` is `{TRUE, FALSE}`.
+
+The value of a field is obtained with `.`.
+
+```text
+r = [id ↦ 2, predecessor ↦ 0, understood ↦ TRUE]
+r.id = 2
+r.predecessor = 0
+r.understood = TRUE
+```
+
+In TLA+, a record is also a function, and its domain is the set of field
+names. `r.id` is the same as `r["id"]`.
+
+This document defines `COMM` in the `:` form and writes the elements of history
+in the `↦` form. Thus, the following holds:
+
+```text
+[id ↦ 2, predecessor ↦ 0, understood ↦ TRUE] ∈ COMM
+```
+
+### The set of sequences `Seq(S)`
+
+In TLA+, a sequence of length `n` is a function whose domain is `1..n` and
+whose values belong to `S`. `Seq(S)` is the set of all finite sequences of
+elements of `S`. The standard module `Sequences` defines it as follows:
+
+```text
+Seq(S) = ⋃ { [1..n → S] | n ∈ Nat }
+```
+
+Here, `[1..n → S]` is the set of all functions from `{1, …, n}` to `S`. When
+`n = 0`, `1..0 = {}`, and there is exactly one function with an empty domain.
+This is the empty sequence `<<>>`.
+
+For example, `h = <<c1, c2>>` is the following function:
+
+```text
+h : {1, 2} → S
+h[1] = c1
+h[2] = c2
+Len(h) = 2
+```
+
+`Len(h)` is the number of elements in the domain of `h`. Because `Seq(S)` has
+no upper bound on length, it is an infinite set whenever `S` is not empty.
+
+### The power set `P(S)`
+
+`P(S)` is the set of all subsets of `S`.
+
+```text
+P(S) = {T | T ⊆ S}
+```
+
+TLA+ writes it as `SUBSET S`. `T ∈ P(S)` and `T ⊆ S` are equivalent. The
+elements of `P(S)` are not elements of `S` but subsets of `S`. If `S` is
+finite, `|P(S)| = 2^|S|`.
+
 ## Constants and state variables
 
 The current model has the following constants:
@@ -69,80 +177,6 @@ In the current configuration, the number of elements of `COMM` is:
 ```text
 |COMM| = |COMMIDS| × |COMMIDS ∪ {0}| × |BOOLEAN| = 3 × 4 × 2 = 24
 ```
-
-## Notation
-
-This document uses the notation for tuples and two ways of building a new set
-from a set `S`.
-
-### Tuples `<<…>>`
-
-`<<a, b, c>>` denotes a tuple (an ordered group of values) in TLA+. It
-corresponds to `(a, b, c)` in mathematics.
-
-In TLA+, a tuple is the same thing as a sequence: a function whose domain is
-`1..n`.
-
-```text
-<<a, b, c>> : {1, 2, 3} → values
-<<a, b, c>>[1] = a
-<<a, b, c>>[2] = b
-<<a, b, c>>[3] = c
-```
-
-Indices start at `1`. Because `0` is not in the domain, the value of
-`<<a, b, c>>[0]` is undefined. The tuple with no elements is the empty
-sequence `<<>>`.
-
-This document uses tuples in the following places:
-
-- the tuple of state variables `vars = <<history, boundary, disturbance>>`,
-  where `vars[2]` is `boundary`;
-- a state `s = <<h, b, d>>`;
-- values of history, such as `<< [id ↦ 2, …], [id ↦ 1, …] >>`.
-
-`vars` groups the three state variables into one value. This lets the single
-expression `vars' = vars` state that none of the three state variables changes.
-`[][Next]_vars` states that every step either satisfies `Next` or leaves
-`vars` unchanged (stuttering).
-
-### The set of sequences `Seq(S)`
-
-In TLA+, a sequence of length `n` is a function whose domain is `1..n` and
-whose values belong to `S`. `Seq(S)` is the set of all finite sequences of
-elements of `S`. The standard module `Sequences` defines it as follows:
-
-```text
-Seq(S) = ⋃ { [1..n → S] | n ∈ Nat }
-```
-
-Here, `[1..n → S]` is the set of all functions from `{1, …, n}` to `S`. When
-`n = 0`, `1..0 = {}`, and there is exactly one function with an empty domain.
-This is the empty sequence `<<>>`.
-
-For example, `h = <<c1, c2>>` is the following function:
-
-```text
-h : {1, 2} → S
-h[1] = c1
-h[2] = c2
-Len(h) = 2
-```
-
-`Len(h)` is the number of elements in the domain of `h`. Because `Seq(S)` has
-no upper bound on length, it is an infinite set whenever `S` is not empty.
-
-### The power set `P(S)`
-
-`P(S)` is the set of all subsets of `S`.
-
-```text
-P(S) = {T | T ⊆ S}
-```
-
-TLA+ writes it as `SUBSET S`. `T ∈ P(S)` and `T ⊆ S` are equivalent. The
-elements of `P(S)` are not elements of `S` but subsets of `S`. If `S` is
-finite, `|P(S)| = 2^|S|`.
 
 ## Ranges of the state variables
 
