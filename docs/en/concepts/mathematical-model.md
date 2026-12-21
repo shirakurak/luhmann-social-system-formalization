@@ -67,7 +67,19 @@ r.understood = TRUE
 ```
 
 In TLA+, a record is also a function, and its domain is the set of field
-names. `r.id` is the same as `r["id"]`.
+names. As in `x ↦ x^2` in mathematics, `↦` means "maps to". For example, the
+`r` above is the following function whose domain is the set of field names
+`{"id", "predecessor", "understood"}`:
+
+```text
+r : {"id", "predecessor", "understood"} → values
+r["id"]          = 2
+r["predecessor"] = 0
+r["understood"]  = TRUE
+```
+
+Thus, `r` is a single record that maps `"id"` to `2`, `"predecessor"` to `0`,
+and `"understood"` to `TRUE`. `r.id` is the same as `r["id"]`.
 
 This document defines `COMM` in the `:` form and writes the elements of history
 in the `↦` form. Thus, the following holds:

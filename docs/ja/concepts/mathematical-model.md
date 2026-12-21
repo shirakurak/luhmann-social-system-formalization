@@ -49,7 +49,16 @@ r.predecessor = 0
 r.understood = TRUE
 ```
 
-TLA+ では、レコードも関数であり、その定義域はフィールド名の集合である。`r.id` は `r["id"]` と同じである。
+TLA+ では、レコードも関数であり、その定義域はフィールド名の集合である。`↦` は、数学の `x ↦ x^2` と同じく「対応させる」を表す。例えば、上の `r` は、フィールド名の集合 `{"id", "predecessor", "understood"}` を定義域とする次の関数である。
+
+```text
+r : {"id", "predecessor", "understood"} → 値
+r["id"]          = 2
+r["predecessor"] = 0
+r["understood"]  = TRUE
+```
+
+つまり、`r` は、`"id"` に `2` を、`"predecessor"` に `0` を、`"understood"` に `TRUE` を対応させるレコード一つである。`r.id` は `r["id"]` と同じである。
 
 この文書では、`COMM` を `:` の形で定義し、履歴の要素を `↦` の形で書く。したがって、次が成り立つ。
 
