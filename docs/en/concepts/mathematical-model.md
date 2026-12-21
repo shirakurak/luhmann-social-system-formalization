@@ -51,9 +51,10 @@ single record with `↦` and a set of records with `:`.
 [id: COMMIDS, predecessor: COMMIDS ∪ {0}, understood: BOOLEAN]
 ```
 
-The first is a single record, and each field holds one value. The second is a
-set of records, and each field holds a set. The second denotes the set of all
-records that can be built by choosing one element of each field's set.
+The first is a single record, and one value is written for each field. The
+second is a set of records, and a set of candidate values is written for each
+field. This set consists of all records that can be built by choosing one value
+from each field's candidates.
 `BOOLEAN` is `{TRUE, FALSE}`.
 
 The value of a field is obtained with `.`.
