@@ -40,6 +40,14 @@ TLA+ では、タプルは列と同じものであり、定義域が `1..n` の�
 
 一つ目はレコード一つであり、各フィールドに値を一つ書く。二つ目はレコードの集合であり、各フィールドに値の候補となる集合を書く。この集合は、各フィールドの候補から値を一つずつ選んで作れるレコードすべてからなる。`BOOLEAN` は `{TRUE, FALSE}` である。
 
+二つ目の式は、集合の内包表記で次のように書ける。
+
+```text
+[id: COMMIDS, predecessor: COMMIDS ∪ {0}, understood: BOOLEAN]
+  = { [id ↦ i, predecessor ↦ p, understood ↦ u] |
+        i ∈ COMMIDS, p ∈ COMMIDS ∪ {0}, u ∈ BOOLEAN }
+```
+
 フィールドの値は `.` で取り出す。
 
 ```text

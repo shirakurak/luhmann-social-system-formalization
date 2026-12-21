@@ -57,6 +57,14 @@ field. This set consists of all records that can be built by choosing one value
 from each field's candidates.
 `BOOLEAN` is `{TRUE, FALSE}`.
 
+The second expression can be written with set-builder notation as follows:
+
+```text
+[id: COMMIDS, predecessor: COMMIDS ∪ {0}, understood: BOOLEAN]
+  = { [id ↦ i, predecessor ↦ p, understood ↦ u] |
+        i ∈ COMMIDS, p ∈ COMMIDS ∪ {0}, u ∈ BOOLEAN }
+```
+
 The value of a field is obtained with `.`.
 
 ```text
