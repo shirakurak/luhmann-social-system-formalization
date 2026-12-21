@@ -75,6 +75,32 @@ in the `↦` form. Thus, the following holds:
 [id ↦ 2, predecessor ↦ 0, understood ↦ TRUE] ∈ COMM
 ```
 
+In programming languages, Ruby's `Data` (Ruby 3.2 and later) and Java's
+`record` (Java 16 and later) are close to a single record. In both, the set of
+fields is fixed by the declaration, values cannot be modified, and equality
+compares contents.
+
+```ruby
+Comm = Data.define(:id, :predecessor, :understood)
+c = Comm.new(id: 2, predecessor: 0, understood: true)
+c.id  # => 2
+```
+
+```java
+record Comm(int id, int predecessor, boolean understood) {}
+var c = new Comm(2, 0, true);
+c.id();  // => 2
+```
+
+They differ in the following points:
+
+- `Comm` is a type, and `c` is a value of that type. TLA+ has no types:
+  `COMM` is a set, and `c ∈ COMM` is membership in a set.
+- The `id` of `Comm` can hold any integer. In `[id: COMMIDS, …]`, `id` is
+  limited to elements of `COMMIDS`, so `COMM` is a finite set of 24 elements.
+- Ruby's `Hash` also holds a value for each field name, but it differs from a
+  record in that keys can be added or removed and values can be overwritten.
+
 ### The set of sequences `Seq(S)`
 
 In TLA+, a sequence of length `n` is a function whose domain is `1..n` and

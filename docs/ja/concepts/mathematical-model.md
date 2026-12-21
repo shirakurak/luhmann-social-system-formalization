@@ -57,6 +57,26 @@ TLA+ では、レコードも関数であり、その定義域はフィールド
 [id ↦ 2, predecessor ↦ 0, understood ↦ TRUE] ∈ COMM
 ```
 
+プログラミング言語では、Ruby の `Data`（Ruby 3.2 以降）や Java の `record`（Java 16 以降）がレコード一つに近い。いずれも、フィールドの組が宣言で決まり、値を変更できず、等しさを中身で比べる。
+
+```ruby
+Comm = Data.define(:id, :predecessor, :understood)
+c = Comm.new(id: 2, predecessor: 0, understood: true)
+c.id  # => 2
+```
+
+```java
+record Comm(int id, int predecessor, boolean understood) {}
+var c = new Comm(2, 0, true);
+c.id();  // => 2
+```
+
+ただし、次の点が異なる。
+
+- `Comm` は型であり、`c` はその型の値である。TLA+ には型がなく、`COMM` は集合であり、`c ∈ COMM` は集合への所属である。
+- `Comm` の `id` には任意の整数が入る。`[id: COMMIDS, …]` では `id` が `COMMIDS` の要素に限られるため、`COMM` は 24 個の要素からなる有限集合である。
+- Ruby の `Hash` もフィールド名ごとに値を持つが、キーを増減でき、値を書き換えられる点でレコードと異なる。
+
 ### 列の集合 `Seq(S)`
 
 TLA+ では、長さ `n` の列を、定義域が `1..n` で値が `S` に属する関数として表す。`Seq(S)` は、`S` の要素からなる有限列すべての集合であり、標準モジュール `Sequences` で次のように定義される。
