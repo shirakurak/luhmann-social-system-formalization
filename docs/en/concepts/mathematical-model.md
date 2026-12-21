@@ -64,6 +64,55 @@ successful processing condition rather than agreement.
 `COMMIDS` is the set of identifiers, while `COMM` is the set of records
 containing identifiers, predecessor relations, and understood values.
 
+In the current configuration, the number of elements of `COMM` is:
+
+```text
+|COMM| = |COMMIDS| × |COMMIDS ∪ {0}| × |BOOLEAN| = 3 × 4 × 2 = 24
+```
+
+## Notation
+
+The definitions of the ranges use the following two ways of building a new set
+from a set `S`.
+
+### The set of sequences `Seq(S)`
+
+In TLA+, a sequence of length `n` is a function whose domain is `1..n` and
+whose values belong to `S`. `Seq(S)` is the set of all finite sequences of
+elements of `S`. The standard module `Sequences` defines it as follows:
+
+```text
+Seq(S) = ⋃ { [1..n → S] | n ∈ Nat }
+```
+
+Here, `[1..n → S]` is the set of all functions from `{1, …, n}` to `S`. When
+`n = 0`, `1..0 = {}`, and there is exactly one function with an empty domain.
+This is the empty sequence `<<>>`.
+
+For example, `h = <<c1, c2>>` is the following function:
+
+```text
+h : {1, 2} → S
+h[1] = c1
+h[2] = c2
+Len(h) = 2
+```
+
+`Len(h)` is the number of elements in the domain of `h`. Because `Seq(S)` has
+no upper bound on length, it is an infinite set whenever `S` is not empty.
+
+### The power set `P(S)`
+
+`P(S)` is the set of all subsets of `S`.
+
+```text
+P(S) = {T | T ⊆ S}
+```
+
+TLA+ writes it as `SUBSET S`. `T ∈ P(S)` and `T ⊆ S` are equivalent. The
+elements of `P(S)` are not elements of `S` but subsets of `S`. If `S` is
+finite, `|P(S)| = 2^|S|`.
+
 ## Ranges of the state variables
 
 ### 1. History
@@ -75,6 +124,24 @@ HISTORY = {h ∈ Seq(COMM) | Len(h) ≤ MAXCOMM}
 ```
 
 Thus, every value of `history` is a sequence whose elements belong to `COMM`.
+`Seq(COMM)` is an infinite set, but limiting the length to at most `MAXCOMM`
+makes `HISTORY` a finite set.
+
+In the current configuration, counting the sequences of length 0 to 3 gives:
+
+```text
+|HISTORY| = 24^0 + 24^1 + 24^2 + 24^3 = 1 + 24 + 576 + 13,824 = 14,425
+```
+
+This number is the size of the range, not the number of reachable values of
+`history`. For example, the following value belongs to `HISTORY`, but it is not
+reachable because it contains an element whose `understood` is `FALSE` and a
+duplicated identifier:
+
+```text
+<< [id ↦ 1, predecessor ↦ 0, understood ↦ FALSE],
+   [id ↦ 1, predecessor ↦ 3, understood ↦ TRUE] >>
+```
 
 ### 2. Boundary
 
@@ -85,7 +152,16 @@ range is:
 BOUNDARY = P(COMMIDS)
 ```
 
-Here, `P(COMMIDS)` is the power set of `COMMIDS`. In every reachable state,
+Here, `P(COMMIDS)` is the power set of `COMMIDS`. Thus, a value of `boundary`
+is not an identifier itself but a set of identifiers. In the current
+configuration, the range consists of the following eight sets:
+
+```text
+BOUNDARY = { {}, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3} }
+|BOUNDARY| = 2^3 = 8
+```
+
+In every reachable state,
 the boundary is derived from history as follows:
 
 ```text
@@ -131,6 +207,39 @@ S_all = HISTORY × BOUNDARY × DISTURBANCE
 This set includes values satisfying the variable ranges, but it does not
 include reachability constraints imposed by the transitions. Reachable states
 are determined by the initial state and transition relation.
+
+In the current configuration, the number of elements of the set of all states
+is:
+
+```text
+|S_all| = 14,425 × 8 × 3 = 346,200
+```
+
+### Example state
+
+The following is an example of a reachable state in which all three state
+variables have values:
+
+```text
+history     = << [id ↦ 2, predecessor ↦ 0, understood ↦ TRUE],
+                 [id ↦ 1, predecessor ↦ 2, understood ↦ TRUE] >>
+boundary    = {1, 2}
+disturbance = "d1"
+```
+
+This state is reached from the initial state by, for example, the following
+transitions:
+
+1. `SystemAction` adds a communication with `id = 2`. Because it is the first
+   communication, `predecessor = 0`.
+2. `SystemAction` adds a communication with `id = 1`. Because the preceding
+   identifier is `2`, `predecessor = 2`.
+3. `EnvEvent` changes `disturbance` to `"d1"`. `history` and `boundary` do not
+   change.
+
+`boundary` equals the set of identifiers `2` and `1` appearing in `history`.
+The length of `history` is 2, which is less than `MAXCOMM = 3`, so one more
+communication can be added from this state.
 
 ## Initial state
 
