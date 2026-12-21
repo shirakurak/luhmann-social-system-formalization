@@ -89,8 +89,10 @@ r["understood"]  = TRUE
 Thus, `r` is a single record that maps `"id"` to `2`, `"predecessor"` to `0`,
 and `"understood"` to `TRUE`. `r.id` is the same as `r["id"]`.
 
-This document defines `COMM` in the `:` form and writes the elements of history
-in the `↦` form. Thus, the following holds:
+This document defines `COMM` with the `:` notation, which denotes a set of
+records. On the other hand, it writes the elements of history with the `↦`
+notation, which denotes a single record. Thus, each element of history is an
+element of `COMM`, and the following holds:
 
 ```text
 [id ↦ 2, predecessor ↦ 0, understood ↦ TRUE] ∈ COMM
