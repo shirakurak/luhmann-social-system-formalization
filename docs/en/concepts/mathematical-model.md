@@ -72,8 +72,39 @@ In the current configuration, the number of elements of `COMM` is:
 
 ## Notation
 
-The definitions of the ranges use the following two ways of building a new set
+This document uses the notation for tuples and two ways of building a new set
 from a set `S`.
+
+### Tuples `<<…>>`
+
+`<<a, b, c>>` denotes a tuple (an ordered group of values) in TLA+. It
+corresponds to `(a, b, c)` in mathematics.
+
+In TLA+, a tuple is the same thing as a sequence: a function whose domain is
+`1..n`.
+
+```text
+<<a, b, c>> : {1, 2, 3} → values
+<<a, b, c>>[1] = a
+<<a, b, c>>[2] = b
+<<a, b, c>>[3] = c
+```
+
+Indices start at `1`. Because `0` is not in the domain, the value of
+`<<a, b, c>>[0]` is undefined. The tuple with no elements is the empty
+sequence `<<>>`.
+
+This document uses tuples in the following places:
+
+- the tuple of state variables `vars = <<history, boundary, disturbance>>`,
+  where `vars[2]` is `boundary`;
+- a state `s = <<h, b, d>>`;
+- values of history, such as `<< [id ↦ 2, …], [id ↦ 1, …] >>`.
+
+`vars` groups the three state variables into one value. This lets the single
+expression `vars' = vars` state that none of the three state variables changes.
+`[][Next]_vars` states that every step either satisfies `Next` or leaves
+`vars` unchanged (stuttering).
 
 ### The set of sequences `Seq(S)`
 
