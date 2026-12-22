@@ -151,7 +151,8 @@ A finite-state transition system is a model consisting of the following three
 elements:
 
 - `S`: a finite set of states;
-- `S0`: a set of initial states, usually consisting of a single state;
+- `S0`: the set of initial states (a subset of `S`), usually with a single
+  element;
 - `R`: a transition relation on `S`; `(s, s') \in R` means that the state
   moves from `s` to the next state `s'`.
 
