@@ -147,7 +147,7 @@ was introduced.
 
 ### 3.2. Definition of a finite-state transition system
 
-A finite-state transition system is a model consisting of the following three
+A finite-state transition system is the triple `(S, S0, R)` of the following
 elements:
 
 - `S`: a finite set of states;
@@ -165,8 +165,7 @@ S ⊆ Val(v1) × ... × Val(vn)
 ```
 
 The set of reachable states is defined from the initial states `S0` and the
-transition relation `R`. The transition system itself is therefore represented
-as `(S, S0, R)`.
+transition relation `R`.
 
 ### 3.3. Definition of state variables
 
