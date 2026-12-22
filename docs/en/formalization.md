@@ -153,8 +153,8 @@ elements:
 - `S`: a finite set of states;
 - `S0`: the set of initial states (a subset of `S`), usually with a single
   element;
-- `R`: a transition relation on `S`; `(s, s') \in R` means that the state
-  moves from `s` to the next state `s'`.
+- `R`: a transition relation on `S` (a subset of `S × S`); `(s, s') \in R`
+  means that the state moves from `s` to the next state `s'`.
 
 If variables `v1, ..., vn` represent the state, a state can be expressed as
 a tuple of the values of those variables. Formally, the state space can be
