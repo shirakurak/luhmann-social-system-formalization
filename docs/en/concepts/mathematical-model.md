@@ -2,7 +2,7 @@
 
 This document supplements [`luhmann_core.tla`](../../../specs/luhmann_core.tla)
 by giving a strict set-theoretic description of the state space and transition
-relation. It defines the current finite model, not a complete mathematical
+relation. It defines the current model, not a complete mathematical
 reconstruction of Luhmann's theory.
 
 ## Notation

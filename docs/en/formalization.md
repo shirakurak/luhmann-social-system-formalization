@@ -40,10 +40,10 @@ such a model can reveal about the interpretation's assumptions, consequences,
 and limits.
 
 The provisional central claim is methodological: formalization can make the
-mapping from theoretical concepts to model elements explicit, and model
-checking can examine properties and counterexamples within a specified finite
-model. The resulting evidence concerns the formalized interpretation; it does
-not establish that the interpretation is sociologically adequate or that
+mapping from theoretical concepts to model elements explicit, and model checking
+can examine properties and counterexamples within a specified finite
+configuration. The resulting evidence concerns the formalized interpretation; it
+does not establish that the interpretation is sociologically adequate or that
 Luhmann's theory is true of real societies.
 
 This approach complements, rather than replaces, textual interpretation,
@@ -111,7 +111,7 @@ TLA+ was chosen because the subject can be expressed in terms of state
 transitions, reachable states, invariants, and temporal reachability, rather
 than primarily as a type system or proof calculus.
 
-TLC enumerates reachable states in a finite model and returns a concrete
+TLC enumerates reachable states in a finite configuration and returns a concrete
 transition trace if it finds a counterexample. In particular, it can check:
 
 - preservation of operational closure;

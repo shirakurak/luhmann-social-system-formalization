@@ -41,7 +41,7 @@ TLA+ is used because the core claims are state-transition and temporal claims:
 TLA+ is also a more direct fit than a theorem prover for finding counterexamples
 and testing liveness. Lean/Coq would be appropriate for formalizing the
 mathematical metatheory or logic first, and Alloy would be stronger for
-exploring a finite relational model without temporal liveness.
+exploring finite relational structures without temporal liveness.
 
 ## Core model
 
@@ -73,8 +73,8 @@ enters the history only when `understood` is true.
 - `NoDuplicateCommunication`: no communication is admitted twice.
 - `SelfReproducing`: the newest communication has a valid predecessor or the
   initial predecessor marker.
-- `EventuallyReproduces`: with weak fairness, the finite model reaches the
-  configured reproduction horizon.
+- `EventuallyReproduces`: with weak fairness, the length of the history
+  eventually reaches `MAXCOMM` (the reproduction horizon).
 
 ## What the model does not establish
 
@@ -114,7 +114,8 @@ cd specs
 java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ```
 
-The [`luhmann_core.cfg`](specs/luhmann_core.cfg) file supplies the finite model values.
+The [`luhmann_core.cfg`](specs/luhmann_core.cfg) file supplies the finite
+configuration (the constant values).
 
 For a repeatable verification run:
 
@@ -188,7 +189,7 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 - 環境からの攪乱は、システムの操作そのものではない。
 - 再生産は最終的に継続可能となる。
 
-反例の探索や活性の検証には、定理証明支援系よりも TLA+ が直接的に適しています。Lean/Coq は数学的なメタ理論や論理そのものを形式化する場合に適しており、Alloy は時相的な活性を扱わない有限関係モデルの探索に向いています。
+反例の探索や活性の検証には、定理証明支援系よりも TLA+ が直接的に適しています。Lean/Coq は数学的なメタ理論や論理そのものを形式化する場合に適しており、Alloy は時相的な活性を扱わない有限の関係構造の探索に向いています。
 
 ## コアモデル
 
@@ -215,7 +216,7 @@ The configured run is finite and complete for `COMMIDS = {1,2,3}`,
 - `EveryCommunicationUnderstood`: 理解に失敗したコミュニケーションは受理されない。
 - `NoDuplicateCommunication`: 同じコミュニケーションが重複して受理されない。
 - `SelfReproducing`: 最新のコミュニケーションが、有効な前駆コミュニケーションまたは初期前駆マーカーを持つ。
-- `EventuallyReproduces`: 弱公平性の下で、有限モデルが設定された再生産の到達点に達する。
+- `EventuallyReproduces`: 弱公平性の下で、履歴の長さがいずれ `MAXCOMM`（再生産の到達点）に達する。
 
 ## このモデルで示さないこと
 
@@ -249,7 +250,7 @@ cd specs
 java -cp ../tools/tla2tools.jar tlc2.TLC -config luhmann_core.cfg luhmann_core
 ```
 
-有限モデルの値は [`luhmann_core.cfg`](specs/luhmann_core.cfg) で設定します。
+有限の設定（定数の値）は [`luhmann_core.cfg`](specs/luhmann_core.cfg) で与えます。
 
 再現可能な検証を実行するには、次のコマンドを使います。
 
@@ -283,4 +284,4 @@ java -cp ../../tools/tla2tools.jar tlc2.TLC -config counter.cfg counter
 - キューに残った状態数: 0
 - 不変条件違反および時相的性質の違反: なし
 
-この設定での検証は、`COMMIDS = {1,2,3}`、`MAXCOMM = 3`、および2種類の攪乱値からなる有限モデルに対して網羅的です。
+この検証は、`COMMIDS = {1,2,3}`、`MAXCOMM = 3`、および2種類の攪乱値からなる有限の設定に対して網羅的です。

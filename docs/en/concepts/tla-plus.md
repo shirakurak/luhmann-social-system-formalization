@@ -33,9 +33,12 @@ TLC checks a specification as follows:
    violation as a **counterexample**.
 
 Whereas tests try only some execution paths, TLC examines every path within a
-finite bound. It is called *model* checking because constants and similar
-parameters are fixed in a `.cfg` file, cutting the specification down to a
-finite instance (a model) that is then checked.
+finite bound. The name *model* checking comes from logic: it checks whether a
+state-transition system satisfies a temporal-logic formula, that is, whether
+the system is a model of the formula. TLA+ tools also call the setup that fixes
+constants and similar parameters in a `.cfg` file, making the specification
+finite, a "model." This repository calls that setup a *finite configuration*
+and uses "model" for the formalization written in TLA+ itself.
 
 Running TLC requires Java. See [Run in the root README](../../../README.md#run)
 for setup steps.
@@ -252,7 +255,8 @@ being verified. For example, a model that verifies a system boundary may need:
 - an external disturbance.
 
 Adding details that are not needed for verification can cause state-space
-explosion. Formalization should therefore begin with a simple abstraction and
+explosion, making exploration infeasible even in a finite configuration.
+Formalization should therefore begin with a simple abstraction and
 strengthen it gradually rather than modeling every aspect of the theory at once.
 
 ## Reading counterexamples
