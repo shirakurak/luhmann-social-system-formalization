@@ -1,3 +1,8 @@
+> The first half of this README is in English, and the second half is in
+> Japanese ([jump to the Japanese version](#ルーマン社会システム論のコア形式化)).
+>
+> この README は、前半が英語、後半が日本語で書かれています（[日本語版へ](#ルーマン社会システム論のコア形式化)）。
+
 # Luhmann social-system core formalization
 
 This directory contains a small TLA+ model for formalizing and verifying a
