@@ -22,6 +22,30 @@ transitions are interpreted as a chain of communications. For example,
 reading `history` as a sequence of communications is a choice that maps a
 general state-transition form onto the operation specific to social systems.
 
+"State" and "transition" are terms of state transition systems, not basic
+terms of Luhmann's social systems theory. What Luhmann places at the
+foundation of the theory is not the state but communication as an operation.
+
+This mapping is not written in the formulas. Taking `SystemAction` in
+[`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla) as an
+example, the same single transition can be read in two ways:
+
+- as form: one record with `id`, `predecessor`, and `understood` is appended
+  to the end of `history`;
+- as interpretation: a new communication occurs, following the immediately
+  preceding communication.
+
+TLA+ and TLC deal only with the former. Renaming `history` to `orders` and
+`understood` to `paid` does not change the result of TLC's check. The meaning
+"communication" is supplied by the person who reads the variable names, field
+names, and comments.
+
+TLC therefore guarantees only properties on the side of form. For example,
+that `CommunicationChain` holds shows that each record's `predecessor` equals
+the `id` of the immediately preceding record. Whether this adequately captures
+what Luhmann calls a chain of communications is a question on the side of
+interpretation, and TLC cannot check it.
+
 ## Correspondence with basic TLA+ constructions
 
 In [`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla):
