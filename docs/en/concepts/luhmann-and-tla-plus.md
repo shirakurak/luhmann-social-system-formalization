@@ -46,6 +46,74 @@ the `id` of the immediately preceding record. Whether this adequately captures
 what Luhmann calls a chain of communications is a question on the side of
 interpretation, and TLC cannot check it.
 
+## What formalization can establish, and why it matters
+
+### Checking a model and validating a model
+
+Model checking establishes whether a model satisfies the specified
+properties. Whether the model adequately represents its target is a separate
+question. Software engineering calls the former verification and the latter
+validation. This distinction always arises when formal methods are used; it is
+not specific to this project.
+
+Ordinary system verification, however, has ways to narrow the gap between the
+two questions:
+
+- there is an implementation, so recorded executions can be compared against
+  the behaviors the model permits;
+- there is a designer, who can confirm whether the specification matches the
+  intent.
+
+Neither is available when the target is Luhmann's theory. The target is a
+theory written in natural language; there is no artifact to execute and no
+designer who can settle the interpretation. Only the interpretation of the
+literature supports the model's validity.
+
+### Relation to mathematical models in general
+
+This holds for mathematical models in general, not only for TLA+. A TLA+
+specification is a kind of mathematical model, and
+[`mathematical-model.md`](mathematical-model.md) writes the same model in
+terms of sets and relations. Changing the notation leaves the mapping "read
+the elements of this set as communications" outside the mathematics.
+
+In the empirical sciences, this mapping can be tested by measurement. Once a
+variable is mapped to an observable quantity, the model's predictions can be
+compared with observations. The current model has no such convention; `id` is
+not a value obtained by observing anything.
+
+### The value of formalization
+
+The value of formalization therefore does not lie in showing that Luhmann's
+theory is correct. It can lie in the following three points.
+
+1. Making interpretive choices explicit. What natural language can leave
+   ambiguous must be decided before it can be written as a formula. The
+   decisions are recorded in the mapping table in
+   [section 3.1 of the formalization report](../formalization.md#31-mapping-between-theory-and-model-elements).
+2. Mechanically examining the consequences of those decisions. Consequences
+   or counterexamples that are not immediately visible from the assumptions
+   give grounds for revising the interpretation.
+3. Comparing multiple interpretations. The same concept can be formalized in
+   two ways to examine which properties differ.
+
+The current model delivers little beyond point 1. Most of the checked
+invariants follow directly from the conditions of `SystemAction`, so the
+absence of violations is not a new finding
+([section 9 of the formalization report](../formalization.md#9-limitations-and-next-steps)).
+
+Even so, point 1 has revealed something. `SystemAction` does not use the value
+of `disturbance`. As a result, operational closure in the current model cannot
+be distinguished from the system being unrelated to its environment.
+Luhmann's operational closure means that a system is exposed to disturbances
+from its environment while processing them through its own operations. In
+this respect the current model departs from the theory.
+
+One way to move on to points 2 and 3 is to build a model that responds to
+disturbances without the disturbances themselves entering the history, and to
+compare its properties with those of the current model
+([section 10 of the formalization report](../formalization.md#10-possible-extensions)).
+
 ## Correspondence with basic TLA+ constructions
 
 In [`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla):
