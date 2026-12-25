@@ -102,6 +102,8 @@ Lean や Coq は、より抽象的な定理の証明に適する。Alloy は有�
 
 この対応は、状態変数を説明するための補足ではなく、理論概念をどのように解釈し、どこまで抽象化したかを示すための主張である。
 
+`history` と `boundary` の違いと具体例は、[`history` と `boundary` の読み方](concepts/luhmann-and-tla-plus.md#history-と-boundary-の読み方)で説明している。
+
 ### 3.2. 有限状態遷移系の定義
 
 有限状態遷移系は、次の三要素の組 `(S, S0, R)` である。

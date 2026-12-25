@@ -145,6 +145,10 @@ This mapping is not merely a supplement explaining the state variables. It
 states how the theoretical concepts are interpreted and how much abstraction
 was introduced.
 
+The difference between `history` and `boundary`, with a concrete example, is
+explained in
+[How to read `history` and `boundary`](concepts/luhmann-and-tla-plus.md#how-to-read-history-and-boundary).
+
 ### 3.2. Definition of a finite-state transition system
 
 A finite-state transition system is the triple `(S, S0, R)` of the following

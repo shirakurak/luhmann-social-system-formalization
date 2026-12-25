@@ -129,6 +129,67 @@ In [`../../../specs/luhmann_core.tla`](../../../specs/luhmann_core.tla):
 While reading it, relate each formula to `n`, `Increment`, and `InBounds` in
 the executable example in [`tla-plus.md`](tla-plus.md).
 
+## How to read `history` and `boundary`
+
+Both `history` and `boundary` record accepted communications, but they answer
+different questions.
+
+| State variable | Shape of the value | Question it answers |
+|---|---|---|
+| `history` | a sequence of communications (ordered) | in what order communications have followed one another |
+| `boundary` | a set of `id`s (unordered) | which communications are inside the system |
+
+### `history`: the record of what has followed
+
+`history` is the sequence of communications accepted so far, in the order in
+which they occurred. The initial state is the empty sequence `<<>>`, and one
+element at a time is appended to the end. Elements are never removed or
+reordered.
+
+`history` records the result of continuation; what determines how
+communication continues is `SystemAction`. `SystemAction` sets the
+`predecessor` of a new communication to the `id` of the last element of
+`history`. Only for the first communication is it `0`. A new communication
+therefore always connects to the immediately preceding one.
+
+The order is determined by position in `history` and by the `predecessor`
+links. The numerical order of `id`s has nothing to do with it.
+
+### `boundary`: the set of what is inside
+
+`boundary` is the set of `id`s that appear in `history`. The specification
+uses it in three ways:
+
+- as a condition for appending: `c.id \notin boundary`. An `id` that is
+  already inside cannot be used for a new communication;
+- extended together with appending: `boundary' = boundary \union {c.id}`. The
+  same transition that appends one element to `history` also adds its `id` to
+  `boundary`;
+- unchangeable by the environment: in `EnvEvent`, `boundary' = boundary`.
+
+Because of the second point, `boundary` always equals the set of `id`s that
+appear in `history`. `BoundaryConsistent` states this as an invariant.
+
+In Luhmann's theory, the boundary of a system is not a line drawn from
+outside; the system's own operations produce it. The current model simplifies
+this to the form "the elements inside increase only through `SystemAction`".
+
+`boundary` can be computed from `history`, so as information it is a copy of
+`history`. The current model does not include the system itself observing the
+distinction between system and environment, or drawing the boundary by
+meaning.
+
+### A concrete example
+
+In the example state in [`mathematical-model.md`](mathematical-model.md),
+`history` contains two communications whose `id`s are `2` and `1`, in that
+order, and `boundary` is `{1, 2}`.
+
+- The `predecessor` of the second communication is `2`, the `id` of the first.
+- If a third communication is appended, its `predecessor` is `1`. Its `id` is
+  chosen from the values not yet in `boundary`.
+- When `EnvEvent` occurs, `history` and `boundary` do not change.
+
 ## The three selections of communication and `understood`
 
 In the current TLA+ model, each communication's `understood` is represented as
